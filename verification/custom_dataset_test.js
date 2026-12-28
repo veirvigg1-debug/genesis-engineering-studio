@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const G = require('./core_engine');
+const a = G.validate(G.parse(fs.readFileSync(require('node:path').join(__dirname, '../data/GENESIS_Water_Test_Dataset.csv'), 'utf8')), {profile:'water', time:0, x:1, t:2, xu:'us', tu:'C'});
+assert.equal(a.length,16); assert.equal(a.filter(x=>!x.why).length,12);
+const c={flow:10,minFlow:5,factor:.65,limit:100,brine:2000,reject:97,pressure:10,edRemoval:90,edEnergy:2,feedCost:.4,wasteCost:.25,electricity:.12};
+const standard=G.compile(a,c,'water').best, strict=G.compile(a,{...c,limit:1},'water').best;
+assert.equal(standard.id,'RO');assert.equal(strict.id,'RO-RO');assert.ok(Math.abs(strict.cp/standard.cp-.03)<1e-10);
+assert.ok(Math.abs(standard.qp-8.5)<1e-10);assert.ok(Math.abs(strict.qp-7.225)<1e-10);
+console.log('Custom dataset test passed: 12 accepted, 4 quarantined; RO -> two-pass RO.');

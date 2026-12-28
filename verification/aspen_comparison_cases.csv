@@ -1,0 +1,41 @@
+case,metric,unit,GENESIS_reference,Aspen_actual,status
+Standard water,feed total,kg/h,10000,,NOT RUN
+Standard water,feed salt proxy,kg/h,2.77875,,NOT RUN
+Standard water,stage 1 salt mass fraction to permeate,fraction,0.02550000000000002,,NOT RUN
+Standard water,stage 1 water mass fraction to permeate,fraction,0.8502291716185635,,NOT RUN
+Standard water,permeate total,kg/h,8500.0,,NOT RUN
+Standard water,permeate salt proxy,kg/h,0.07085812500000006,,NOT RUN
+Standard water,combined residual total,kg/h,1500.0,,NOT RUN
+Standard water,combined residual salt proxy,kg/h,2.7078918749999996,,NOT RUN
+Strict concentration,feed total,kg/h,10000,,NOT RUN
+Strict concentration,feed salt proxy,kg/h,2.77875,,NOT RUN
+Strict concentration,stage 1 salt mass fraction to permeate,fraction,0.02550000000000002,,NOT RUN
+Strict concentration,stage 1 water mass fraction to permeate,fraction,0.8502291716185635,,NOT RUN
+Strict concentration,stage 2 salt mass fraction to permeate,fraction,0.02550000000000002,,NOT RUN
+Strict concentration,stage 2 water mass fraction to permeate,fraction,0.8500068732954226,,NOT RUN
+Strict concentration,permeate total,kg/h,7225.0,,NOT RUN
+Strict concentration,permeate salt proxy,kg/h,0.001806882187500003,,NOT RUN
+Strict concentration,combined residual total,kg/h,2775.0000000000005,,NOT RUN
+Strict concentration,combined residual salt proxy,kg/h,2.7769431178124995,,NOT RUN
+Heat pump,q,m3/h,5.1,,NOT RUN
+Heat pump,t,deg C,65.69999999999999,,NOT RUN
+Heat pump,sink,deg C,75,,NOT RUN
+Heat pump,output,kW,100,,NOT RUN
+Heat pump,sourceOut,deg C,54.12603984561659,,NOT RUN
+Heat pump,power,kW,31.46286595245961,,NOT RUN
+Heat pump,source extraction,kW,68.53713404754039,,NOT RUN
+Direct heat exchange,q,m3/h,5.1,,NOT RUN
+Direct heat exchange,t,deg C,65.69999999999999,,NOT RUN
+Direct heat exchange,sink,deg C,55,,NOT RUN
+Direct heat exchange,output,kW,100,,NOT RUN
+Direct heat exchange,sourceOut,deg C,48.8128623698283,,NOT RUN
+Direct heat exchange,power,kW,0,,NOT RUN
+Direct heat exchange,source extraction,kW,100,,NOT RUN
+CO2 split,q,kg/h,1005,,NOT RUN
+CO2 split,component,kg/h,149.99625,,NOT RUN
+CO2 split,product,kg/h,142.1017105263158,,NOT RUN
+CO2 split,recovered,kg/h,134.996625,,NOT RUN
+CO2 split,residual,kg/h,862.8982894736841,,NOT RUN
+CO2 split,targetResidual,kg/h,14.999625000000009,,NOT RUN
+CO2 split,CO2 split fraction,fraction,0.9,,NOT RUN
+CO2 split,N2 surrogate split fraction,fraction,0.00831000510385575,,NOT RUN

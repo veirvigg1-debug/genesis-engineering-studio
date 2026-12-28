@@ -1,0 +1,77 @@
+{
+  "scipy_version": "1.17.0",
+  "meaning": "Continuous fixed-topology SLSQP check and independent linear mass balance; not a full process simulator or physical validation.",
+  "rows": [
+    {
+      "scenario": "Standard water",
+      "train": "RO",
+      "discrete_cost": 0.5669934640522876,
+      "continuous_cost": 0.5669934640522876,
+      "cost_gap_pct": 0.0,
+      "continuous_recoveries": [
+        0.85
+      ],
+      "constraints_min_slack": 3.5
+    },
+    {
+      "scenario": "Strict concentration",
+      "train": "RO-RO",
+      "discrete_cost": 0.7634563629373319,
+      "continuous_cost": 0.7634563629373319,
+      "cost_gap_pct": 0.0,
+      "continuous_recoveries": [
+        0.85,
+        0.85
+      ],
+      "constraints_min_slack": 0.7499124999999995
+    },
+    {
+      "scenario": "ED favored",
+      "train": "ED",
+      "discrete_cost": 0.5417069323529412,
+      "continuous_cost": 0.5417069323529412,
+      "cost_gap_pct": 0.0,
+      "continuous_recoveries": [
+        0.85
+      ],
+      "constraints_min_slack": 3.5
+    },
+    {
+      "scenario": "carbon",
+      "solver": "numpy linear component balance",
+      "max_abs_error_kg_h": 0.0
+    },
+    {
+      "scenario": "oil",
+      "solver": "numpy linear component balance",
+      "max_abs_error_kg_h": 0.0
+    },
+    {
+      "scenario": "solid",
+      "solver": "numpy linear component balance",
+      "max_abs_error_kg_h": 0.0
+    }
+  ],
+  "literature_comparisons": [
+    {
+      "reference": "https://doi.org/10.1016/j.clet.2021.100134",
+      "reported_rejection_pct": 98.8,
+      "reported_permeate_ppm": 12,
+      "reported_pressure_bar": 13,
+      "inferred_feed_ppm": 1000,
+      "default_rejection_pct": 97,
+      "predicted_permeate_ppm": 30,
+      "permeate_relative_error_pct": 150,
+      "rejection_difference_percentage_points": -1.8,
+      "qualification": "Inferred feed from reported rejection and permeate; default rejection not fitted. No pressure dependence."
+    },
+    {
+      "reference": "https://doi.org/10.1016/j.apenergy.2023.122193",
+      "reported_net_reboiler_GJ_t": 3.46,
+      "reported_net_reboiler_kWh_kg": 0.961111111111111,
+      "assumed_screen_energy_kWh_equivalent_kg": 1,
+      "relative_difference_pct": 4.046242774566489,
+      "qualification": "Net reboiler duty, not total process utilities; comparison of scale only, not independent capture validation."
+    }
+  ]
+}

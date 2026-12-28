@@ -1,0 +1,4372 @@
+{
+  "tests": 58,
+  "results": [
+    {
+      "name": "Standard water",
+      "source": "synthetic challenge",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T12:00:00Z,420,18.0\n2026-12-01T12:01:00Z,431,18.1\n2026-12-01T12:02:00Z,425,18.2\n2026-12-01T12:03:00Z,438,18.3\n2026-12-01T12:04:00Z,430,18.4\n2026-12-01T12:05:00Z,440,18.5\n2026-12-01T12:06:00Z,410,18.6\n2026-12-01T12:07:00Z,7200,18.7\n2026-12-01T12:08:00Z,423,18.8\n2026-12-01T12:09:00Z,,18.9\n2026-12-01T12:10:00Z,-20,19.0\n2026-12-01T12:02:00Z,428,19.1",
+      "mapping": {
+        "profile": "water",
+        "time": 0,
+        "x": 1,
+        "t": 2,
+        "xu": "us",
+        "tu": "C"
+      },
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T12:00:00Z",
+          "x": 420,
+          "t": 18,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T12:01:00Z",
+          "x": 431,
+          "t": 18.1,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 425,
+          "t": 18.2,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T12:03:00Z",
+          "x": 438,
+          "t": 18.3,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T12:04:00Z",
+          "x": 430,
+          "t": 18.4,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T12:05:00Z",
+          "x": 440,
+          "t": 18.5,
+          "why": ""
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T12:06:00Z",
+          "x": 410,
+          "t": 18.6,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T12:07:00Z",
+          "x": 7200,
+          "t": 18.7,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T12:08:00Z",
+          "x": 423,
+          "t": 18.8,
+          "why": ""
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T12:09:00Z",
+          "x": null,
+          "t": 18.9,
+          "why": "Missing / nonnumeric"
+        },
+        {
+          "row": 12,
+          "ts": "2026-12-01T12:10:00Z",
+          "x": -20,
+          "t": 19,
+          "why": "Outside screen"
+        },
+        {
+          "row": 13,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 428,
+          "t": 19.1,
+          "why": "Duplicate time"
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 5,
+        "factor": 0.65,
+        "limit": 100,
+        "brine": 2000,
+        "reject": 97,
+        "pressure": 10,
+        "edRemoval": 90,
+        "edEnergy": 2,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 75,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 100,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": {
+          "id": "RO",
+          "name": "Reverse osmosis",
+          "short": "RO",
+          "descr": "Pressure-driven membrane separation",
+          "ids": [
+            "RO"
+          ],
+          "q": 10,
+          "cf": 277.875,
+          "qp": 8.5,
+          "qb": 1.5,
+          "cp": 8.336250000000007,
+          "cb": 1805.2612499999998,
+          "power": 3.7037037037037037,
+          "energy": 0.4357298474945534,
+          "cost": 0.5669934640522876,
+          "recovery": 0.85,
+          "removed": 2.7078918749999996,
+          "balance": 0,
+          "stages": [
+            {
+              "id": "RO",
+              "q": 10,
+              "cf": 277.875,
+              "r": 0.85,
+              "qp": 8.5,
+              "qb": 1.5,
+              "cp": 8.336250000000007,
+              "cb": 1805.2612499999998,
+              "removed": 2.291079375,
+              "power": 3.7037037037037037,
+              "balance": 0
+            }
+          ],
+          "feasible": true,
+          "why": "Specified product, throughput and residual limits met",
+          "evaluated": 46
+        },
+        "routes": [
+          {
+            "id": "DIRECT",
+            "name": "Direct transfer",
+            "short": "Transfer",
+            "descr": "No desalination; salt concentration unchanged",
+            "ids": [],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 10,
+            "qb": 0,
+            "cp": 277.875,
+            "cb": null,
+            "power": 0,
+            "energy": 0,
+            "cost": 0.4,
+            "recovery": 1,
+            "removed": 0,
+            "balance": 0,
+            "stages": [],
+            "feasible": false,
+            "why": "Product proxy above limit"
+          },
+          {
+            "id": "RO",
+            "name": "Reverse osmosis",
+            "short": "RO",
+            "descr": "Pressure-driven membrane separation",
+            "ids": [
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 8.336250000000007,
+            "cb": 1805.2612499999998,
+            "power": 3.7037037037037037,
+            "energy": 0.4357298474945534,
+            "cost": 0.5669934640522876,
+            "recovery": 0.85,
+            "removed": 2.7078918749999996,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 46
+          },
+          {
+            "id": "ED",
+            "name": "Electrodialysis",
+            "short": "ED",
+            "descr": "Illustrative electrically driven ion removal",
+            "ids": [
+              "ED"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 27.787499999999994,
+            "cb": 1695.0375000000001,
+            "power": 5.951487500000001,
+            "energy": 0.7001750000000001,
+            "cost": 0.5987268823529411,
+            "recovery": 0.85,
+            "removed": 2.54255625,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 46
+          },
+          {
+            "id": "RO-RO",
+            "name": "Two-pass RO",
+            "short": "RO → RO",
+            "descr": "First permeate polished through second membrane pass",
+            "ids": [
+              "RO",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.2500875000000004,
+            "cb": 1000.7002226351349,
+            "power": 6.851851851851852,
+            "energy": 0.9483531974881456,
+            "cost": 0.7634563629373319,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7769431178125,
+            "balance": 4.547473508864641e-13,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 8.336250000000007,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.2500875000000004,
+                "cb": 54.15783750000002,
+                "removed": 0.058422524062500036,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          },
+          {
+            "id": "ED-RO",
+            "name": "ED + RO polishing",
+            "short": "ED → RO",
+            "descr": "Sequential ion removal and membrane polishing",
+            "ids": [
+              "ED",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.8336250000000006,
+            "cb": 999.1809222972971,
+            "power": 9.09963564814815,
+            "energy": 1.2594651416122007,
+            "cost": 0.8007897962322184,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7727270593749997,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 27.787499999999994,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.8336250000000006,
+                "cb": 180.52612499999992,
+                "removed": 0.19474174687499993,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          }
+        ],
+        "reason": "Lowest modeled variable operating cost among feasible routes.",
+        "medianX": 427.5,
+        "medianT": 18.35,
+        "profile": "water"
+      },
+      "plant": {
+        "equipment": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "duty": "Illustrative 10 min holdup: 1.67 m³; screening only"
+          },
+          {
+            "id": "RO-201",
+            "name": "RO separation",
+            "duty": "10.00 m³/h feed; 3.70 kW estimated electricity; assumed 15 LMH permeate flux → 567 m² screening membrane area"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "duty": "Illustrative 10 min holdup: 1.42 m³"
+          },
+          {
+            "id": "TK-301",
+            "name": "Residual collection",
+            "duty": "Illustrative 10 min holdup: 0.25 m³; disposal eligibility unverified"
+          }
+        ],
+        "streams": [
+          {
+            "id": "S01",
+            "from": "Feed",
+            "to": "TK-101",
+            "flow": 10,
+            "tds": 277.875,
+            "salt": 2778.75
+          },
+          {
+            "id": "S02",
+            "from": "TK-101",
+            "to": "RO-201",
+            "flow": 10,
+            "tds": 277.875,
+            "salt": 2778.75
+          },
+          {
+            "id": "S03",
+            "from": "RO-201",
+            "to": "TK-301",
+            "flow": 1.5,
+            "tds": 1805.2612499999998,
+            "salt": 2707.891875
+          },
+          {
+            "id": "S04",
+            "from": "RO-201",
+            "to": "TK-401",
+            "flow": 8.5,
+            "tds": 8.336250000000007,
+            "salt": 70.85812500000006
+          }
+        ],
+        "nodes": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "x": 0,
+            "y": 0,
+            "kind": "tank"
+          },
+          {
+            "id": "RO-201",
+            "name": "RO separation",
+            "x": 2.3,
+            "y": 0,
+            "kind": "unit"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "x": 4.6,
+            "y": 0,
+            "kind": "product"
+          },
+          {
+            "id": "TK-301",
+            "name": "Residual collection",
+            "x": 4.6,
+            "y": 2.4,
+            "kind": "waste"
+          }
+        ],
+        "links": [
+          {
+            "from": "TK-101",
+            "to": "RO-201",
+            "kind": "main"
+          },
+          {
+            "from": "RO-201",
+            "to": "TK-401",
+            "kind": "main"
+          },
+          {
+            "from": "RO-201",
+            "to": "TK-301",
+            "kind": "waste"
+          }
+        ],
+        "summary": "Feed 10.00 m³/h → product 8.50 + residual 1.50 m³/h. Overall salt mass imbalance 0.00000000 g/h."
+      },
+      "stress": [
+        {
+          "name": "Baseline",
+          "pass": true,
+          "detail": "8.33625 mg/L product · 8.50 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Feed concentration +15%",
+          "pass": false,
+          "detail": "9.58669 mg/L product · 8.50 m³/h",
+          "reason": "At least one residual proxy above limit"
+        },
+        {
+          "name": "Feed concentration −15%",
+          "pass": true,
+          "detail": "7.08581 mg/L product · 8.50 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Separation removal −3 percentage points",
+          "pass": true,
+          "detail": "16.67250 mg/L product · 8.50 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        }
+      ]
+    },
+    {
+      "name": "Strict concentration",
+      "source": "synthetic challenge",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T12:00:00Z,420,18.0\n2026-12-01T12:01:00Z,431,18.1\n2026-12-01T12:02:00Z,425,18.2\n2026-12-01T12:03:00Z,438,18.3\n2026-12-01T12:04:00Z,430,18.4\n2026-12-01T12:05:00Z,440,18.5\n2026-12-01T12:06:00Z,410,18.6\n2026-12-01T12:07:00Z,7200,18.7\n2026-12-01T12:08:00Z,423,18.8\n2026-12-01T12:09:00Z,,18.9\n2026-12-01T12:10:00Z,-20,19.0\n2026-12-01T12:02:00Z,428,19.1",
+      "mapping": {
+        "profile": "water",
+        "time": 0,
+        "x": 1,
+        "t": 2,
+        "xu": "us",
+        "tu": "C"
+      },
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T12:00:00Z",
+          "x": 420,
+          "t": 18,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T12:01:00Z",
+          "x": 431,
+          "t": 18.1,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 425,
+          "t": 18.2,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T12:03:00Z",
+          "x": 438,
+          "t": 18.3,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T12:04:00Z",
+          "x": 430,
+          "t": 18.4,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T12:05:00Z",
+          "x": 440,
+          "t": 18.5,
+          "why": ""
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T12:06:00Z",
+          "x": 410,
+          "t": 18.6,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T12:07:00Z",
+          "x": 7200,
+          "t": 18.7,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T12:08:00Z",
+          "x": 423,
+          "t": 18.8,
+          "why": ""
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T12:09:00Z",
+          "x": null,
+          "t": 18.9,
+          "why": "Missing / nonnumeric"
+        },
+        {
+          "row": 12,
+          "ts": "2026-12-01T12:10:00Z",
+          "x": -20,
+          "t": 19,
+          "why": "Outside screen"
+        },
+        {
+          "row": 13,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 428,
+          "t": 19.1,
+          "why": "Duplicate time"
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 5,
+        "factor": 0.65,
+        "limit": 1,
+        "brine": 2000,
+        "reject": 97,
+        "pressure": 10,
+        "edRemoval": 90,
+        "edEnergy": 2,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 75,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 100,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": {
+          "id": "RO-RO",
+          "name": "Two-pass RO",
+          "short": "RO → RO",
+          "descr": "First permeate polished through second membrane pass",
+          "ids": [
+            "RO",
+            "RO"
+          ],
+          "q": 10,
+          "cf": 277.875,
+          "qp": 7.225,
+          "qb": 2.7750000000000004,
+          "cp": 0.2500875000000004,
+          "cb": 1000.7002226351349,
+          "power": 6.851851851851852,
+          "energy": 0.9483531974881456,
+          "cost": 0.7634563629373319,
+          "recovery": 0.7224999999999999,
+          "removed": 2.7769431178125,
+          "balance": 4.547473508864641e-13,
+          "stages": [
+            {
+              "id": "RO",
+              "q": 10,
+              "cf": 277.875,
+              "r": 0.85,
+              "qp": 8.5,
+              "qb": 1.5,
+              "cp": 8.336250000000007,
+              "cb": 1805.2612499999998,
+              "removed": 2.291079375,
+              "power": 3.7037037037037037,
+              "balance": 0
+            },
+            {
+              "id": "RO",
+              "q": 8.5,
+              "cf": 8.336250000000007,
+              "r": 0.85,
+              "qp": 7.225,
+              "qb": 1.2750000000000004,
+              "cp": 0.2500875000000004,
+              "cb": 54.15783750000002,
+              "removed": 0.058422524062500036,
+              "power": 3.1481481481481484,
+              "balance": 0
+            }
+          ],
+          "feasible": true,
+          "why": "Specified product, throughput and residual limits met",
+          "evaluated": 2116
+        },
+        "routes": [
+          {
+            "id": "DIRECT",
+            "name": "Direct transfer",
+            "short": "Transfer",
+            "descr": "No desalination; salt concentration unchanged",
+            "ids": [],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 10,
+            "qb": 0,
+            "cp": 277.875,
+            "cb": null,
+            "power": 0,
+            "energy": 0,
+            "cost": 0.4,
+            "recovery": 1,
+            "removed": 0,
+            "balance": 0,
+            "stages": [],
+            "feasible": false,
+            "why": "Product proxy above limit"
+          },
+          {
+            "id": "RO",
+            "name": "Reverse osmosis",
+            "short": "RO",
+            "descr": "Pressure-driven membrane separation",
+            "ids": [
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 8.336250000000007,
+            "cb": 1805.2612499999998,
+            "power": 3.7037037037037037,
+            "energy": 0.4357298474945534,
+            "cost": 0.5669934640522876,
+            "recovery": 0.85,
+            "removed": 2.7078918749999996,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: Product proxy above limit",
+            "evaluated": 46
+          },
+          {
+            "id": "ED",
+            "name": "Electrodialysis",
+            "short": "ED",
+            "descr": "Illustrative electrically driven ion removal",
+            "ids": [
+              "ED"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 27.787499999999994,
+            "cb": 1695.0375000000001,
+            "power": 5.951487500000001,
+            "energy": 0.7001750000000001,
+            "cost": 0.5987268823529411,
+            "recovery": 0.85,
+            "removed": 2.54255625,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: Product proxy above limit",
+            "evaluated": 46
+          },
+          {
+            "id": "RO-RO",
+            "name": "Two-pass RO",
+            "short": "RO → RO",
+            "descr": "First permeate polished through second membrane pass",
+            "ids": [
+              "RO",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.2500875000000004,
+            "cb": 1000.7002226351349,
+            "power": 6.851851851851852,
+            "energy": 0.9483531974881456,
+            "cost": 0.7634563629373319,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7769431178125,
+            "balance": 4.547473508864641e-13,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 8.336250000000007,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.2500875000000004,
+                "cb": 54.15783750000002,
+                "removed": 0.058422524062500036,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          },
+          {
+            "id": "ED-RO",
+            "name": "ED + RO polishing",
+            "short": "ED → RO",
+            "descr": "Sequential ion removal and membrane polishing",
+            "ids": [
+              "ED",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.8336250000000006,
+            "cb": 999.1809222972971,
+            "power": 9.09963564814815,
+            "energy": 1.2594651416122007,
+            "cost": 0.8007897962322184,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7727270593749997,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 27.787499999999994,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.8336250000000006,
+                "cb": 180.52612499999992,
+                "removed": 0.19474174687499993,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          }
+        ],
+        "reason": "Lowest modeled variable operating cost among feasible routes.",
+        "medianX": 427.5,
+        "medianT": 18.35,
+        "profile": "water"
+      },
+      "plant": {
+        "equipment": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "duty": "Illustrative 10 min holdup: 1.67 m³; screening only"
+          },
+          {
+            "id": "RO-201",
+            "name": "RO separation",
+            "duty": "10.00 m³/h feed; 3.70 kW estimated electricity; assumed 15 LMH permeate flux → 567 m² screening membrane area"
+          },
+          {
+            "id": "RO-202",
+            "name": "RO separation",
+            "duty": "8.50 m³/h feed; 3.15 kW estimated electricity; assumed 15 LMH permeate flux → 482 m² screening membrane area"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "duty": "Illustrative 10 min holdup: 1.20 m³"
+          },
+          {
+            "id": "TK-301",
+            "name": "Residual collection",
+            "duty": "Illustrative 10 min holdup: 0.46 m³; disposal eligibility unverified"
+          }
+        ],
+        "streams": [
+          {
+            "id": "S01",
+            "from": "Feed",
+            "to": "TK-101",
+            "flow": 10,
+            "tds": 277.875,
+            "salt": 2778.75
+          },
+          {
+            "id": "S02",
+            "from": "TK-101",
+            "to": "RO-201",
+            "flow": 10,
+            "tds": 277.875,
+            "salt": 2778.75
+          },
+          {
+            "id": "S03",
+            "from": "RO-201",
+            "to": "TK-301",
+            "flow": 1.5,
+            "tds": 1805.2612499999998,
+            "salt": 2707.891875
+          },
+          {
+            "id": "S04",
+            "from": "RO-201",
+            "to": "RO-202",
+            "flow": 8.5,
+            "tds": 8.336250000000007,
+            "salt": 70.85812500000006
+          },
+          {
+            "id": "S05",
+            "from": "RO-202",
+            "to": "TK-301",
+            "flow": 1.2750000000000004,
+            "tds": 54.15783750000002,
+            "salt": 69.05124281250005
+          },
+          {
+            "id": "S06",
+            "from": "RO-202",
+            "to": "TK-401",
+            "flow": 7.225,
+            "tds": 0.2500875000000004,
+            "salt": 1.806882187500003
+          }
+        ],
+        "nodes": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "x": 0,
+            "y": 0,
+            "kind": "tank"
+          },
+          {
+            "id": "RO-201",
+            "name": "RO separation",
+            "x": 2.3,
+            "y": 0,
+            "kind": "unit"
+          },
+          {
+            "id": "RO-202",
+            "name": "RO separation",
+            "x": 4.6,
+            "y": 0,
+            "kind": "unit"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "x": 6.8999999999999995,
+            "y": 0,
+            "kind": "product"
+          },
+          {
+            "id": "TK-301",
+            "name": "Residual collection",
+            "x": 6.8999999999999995,
+            "y": 2.4,
+            "kind": "waste"
+          }
+        ],
+        "links": [
+          {
+            "from": "TK-101",
+            "to": "RO-201",
+            "kind": "main"
+          },
+          {
+            "from": "RO-201",
+            "to": "RO-202",
+            "kind": "main"
+          },
+          {
+            "from": "RO-202",
+            "to": "TK-401",
+            "kind": "main"
+          },
+          {
+            "from": "RO-201",
+            "to": "TK-301",
+            "kind": "waste"
+          },
+          {
+            "from": "RO-202",
+            "to": "TK-301",
+            "kind": "waste"
+          }
+        ],
+        "summary": "Feed 10.00 m³/h → product 7.22 + residual 2.78 m³/h. Overall salt mass imbalance 0.00000000 g/h."
+      },
+      "stress": [
+        {
+          "name": "Baseline",
+          "pass": true,
+          "detail": "0.25009 mg/L product · 7.22 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Feed concentration +15%",
+          "pass": false,
+          "detail": "0.28760 mg/L product · 7.22 m³/h",
+          "reason": "At least one residual proxy above limit"
+        },
+        {
+          "name": "Feed concentration −15%",
+          "pass": true,
+          "detail": "0.21257 mg/L product · 7.22 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Separation removal −3 percentage points",
+          "pass": false,
+          "detail": "1.00035 mg/L product · 7.22 m³/h",
+          "reason": "Product proxy above limit"
+        }
+      ]
+    },
+    {
+      "name": "Direct transfer",
+      "source": "synthetic challenge",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T12:00:00Z,420,18.0\n2026-12-01T12:01:00Z,431,18.1\n2026-12-01T12:02:00Z,425,18.2\n2026-12-01T12:03:00Z,438,18.3\n2026-12-01T12:04:00Z,430,18.4\n2026-12-01T12:05:00Z,440,18.5\n2026-12-01T12:06:00Z,410,18.6\n2026-12-01T12:07:00Z,7200,18.7\n2026-12-01T12:08:00Z,423,18.8\n2026-12-01T12:09:00Z,,18.9\n2026-12-01T12:10:00Z,-20,19.0\n2026-12-01T12:02:00Z,428,19.1",
+      "mapping": {
+        "profile": "water",
+        "time": 0,
+        "x": 1,
+        "t": 2,
+        "xu": "us",
+        "tu": "C"
+      },
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T12:00:00Z",
+          "x": 420,
+          "t": 18,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T12:01:00Z",
+          "x": 431,
+          "t": 18.1,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 425,
+          "t": 18.2,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T12:03:00Z",
+          "x": 438,
+          "t": 18.3,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T12:04:00Z",
+          "x": 430,
+          "t": 18.4,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T12:05:00Z",
+          "x": 440,
+          "t": 18.5,
+          "why": ""
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T12:06:00Z",
+          "x": 410,
+          "t": 18.6,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T12:07:00Z",
+          "x": 7200,
+          "t": 18.7,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T12:08:00Z",
+          "x": 423,
+          "t": 18.8,
+          "why": ""
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T12:09:00Z",
+          "x": null,
+          "t": 18.9,
+          "why": "Missing / nonnumeric"
+        },
+        {
+          "row": 12,
+          "ts": "2026-12-01T12:10:00Z",
+          "x": -20,
+          "t": 19,
+          "why": "Outside screen"
+        },
+        {
+          "row": 13,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 428,
+          "t": 19.1,
+          "why": "Duplicate time"
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 5,
+        "factor": 0.65,
+        "limit": 500,
+        "brine": 2000,
+        "reject": 97,
+        "pressure": 10,
+        "edRemoval": 90,
+        "edEnergy": 2,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 75,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 100,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": {
+          "id": "DIRECT",
+          "name": "Direct transfer",
+          "short": "Transfer",
+          "descr": "No desalination; salt concentration unchanged",
+          "ids": [],
+          "q": 10,
+          "cf": 277.875,
+          "qp": 10,
+          "qb": 0,
+          "cp": 277.875,
+          "cb": null,
+          "power": 0,
+          "energy": 0,
+          "cost": 0.4,
+          "recovery": 1,
+          "removed": 0,
+          "balance": 0,
+          "stages": [],
+          "feasible": true,
+          "why": "Specified product, throughput and residual limits met"
+        },
+        "routes": [
+          {
+            "id": "DIRECT",
+            "name": "Direct transfer",
+            "short": "Transfer",
+            "descr": "No desalination; salt concentration unchanged",
+            "ids": [],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 10,
+            "qb": 0,
+            "cp": 277.875,
+            "cb": null,
+            "power": 0,
+            "energy": 0,
+            "cost": 0.4,
+            "recovery": 1,
+            "removed": 0,
+            "balance": 0,
+            "stages": [],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met"
+          },
+          {
+            "id": "RO",
+            "name": "Reverse osmosis",
+            "short": "RO",
+            "descr": "Pressure-driven membrane separation",
+            "ids": [
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 8.336250000000007,
+            "cb": 1805.2612499999998,
+            "power": 3.7037037037037037,
+            "energy": 0.4357298474945534,
+            "cost": 0.5669934640522876,
+            "recovery": 0.85,
+            "removed": 2.7078918749999996,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 46
+          },
+          {
+            "id": "ED",
+            "name": "Electrodialysis",
+            "short": "ED",
+            "descr": "Illustrative electrically driven ion removal",
+            "ids": [
+              "ED"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 27.787499999999994,
+            "cb": 1695.0375000000001,
+            "power": 5.951487500000001,
+            "energy": 0.7001750000000001,
+            "cost": 0.5987268823529411,
+            "recovery": 0.85,
+            "removed": 2.54255625,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 46
+          },
+          {
+            "id": "RO-RO",
+            "name": "Two-pass RO",
+            "short": "RO → RO",
+            "descr": "First permeate polished through second membrane pass",
+            "ids": [
+              "RO",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.2500875000000004,
+            "cb": 1000.7002226351349,
+            "power": 6.851851851851852,
+            "energy": 0.9483531974881456,
+            "cost": 0.7634563629373319,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7769431178125,
+            "balance": 4.547473508864641e-13,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 8.336250000000007,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.2500875000000004,
+                "cb": 54.15783750000002,
+                "removed": 0.058422524062500036,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          },
+          {
+            "id": "ED-RO",
+            "name": "ED + RO polishing",
+            "short": "ED → RO",
+            "descr": "Sequential ion removal and membrane polishing",
+            "ids": [
+              "ED",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.8336250000000006,
+            "cb": 999.1809222972971,
+            "power": 9.09963564814815,
+            "energy": 1.2594651416122007,
+            "cost": 0.8007897962322184,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7727270593749997,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 27.787499999999994,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.8336250000000006,
+                "cb": 180.52612499999992,
+                "removed": 0.19474174687499993,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          }
+        ],
+        "reason": "Lowest modeled variable operating cost among feasible routes.",
+        "medianX": 427.5,
+        "medianT": 18.35,
+        "profile": "water"
+      },
+      "plant": {
+        "equipment": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "duty": "Illustrative 10 min holdup: 1.67 m³; screening only"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "duty": "Illustrative 10 min holdup: 1.67 m³"
+          }
+        ],
+        "streams": [
+          {
+            "id": "S01",
+            "from": "Feed",
+            "to": "TK-101",
+            "flow": 10,
+            "tds": 277.875,
+            "salt": 2778.75
+          },
+          {
+            "id": "S02",
+            "from": "TK-101",
+            "to": "TK-401",
+            "flow": 10,
+            "tds": 277.875,
+            "salt": 2778.75
+          }
+        ],
+        "nodes": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "x": 0,
+            "y": 0,
+            "kind": "tank"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "x": 2.3,
+            "y": 0,
+            "kind": "product"
+          }
+        ],
+        "links": [
+          {
+            "from": "TK-101",
+            "to": "TK-401",
+            "kind": "main"
+          }
+        ],
+        "summary": "Feed 10.00 m³/h → product 10.00 + residual 0.00 m³/h. Overall salt mass imbalance 0.00000000 g/h."
+      },
+      "stress": [
+        {
+          "name": "Baseline",
+          "pass": true,
+          "detail": "277.87500 mg/L product · 10.00 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Feed concentration +15%",
+          "pass": true,
+          "detail": "319.55625 mg/L product · 10.00 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Feed concentration −15%",
+          "pass": true,
+          "detail": "236.19375 mg/L product · 10.00 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Separation removal −3 percentage points",
+          "pass": true,
+          "detail": "277.87500 mg/L product · 10.00 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        }
+      ]
+    },
+    {
+      "name": "ED favored",
+      "source": "synthetic challenge",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T12:00:00Z,420,18.0\n2026-12-01T12:01:00Z,431,18.1\n2026-12-01T12:02:00Z,425,18.2\n2026-12-01T12:03:00Z,438,18.3\n2026-12-01T12:04:00Z,430,18.4\n2026-12-01T12:05:00Z,440,18.5\n2026-12-01T12:06:00Z,410,18.6\n2026-12-01T12:07:00Z,7200,18.7\n2026-12-01T12:08:00Z,423,18.8\n2026-12-01T12:09:00Z,,18.9\n2026-12-01T12:10:00Z,-20,19.0\n2026-12-01T12:02:00Z,428,19.1",
+      "mapping": {
+        "profile": "water",
+        "time": 0,
+        "x": 1,
+        "t": 2,
+        "xu": "us",
+        "tu": "C"
+      },
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T12:00:00Z",
+          "x": 420,
+          "t": 18,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T12:01:00Z",
+          "x": 431,
+          "t": 18.1,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 425,
+          "t": 18.2,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T12:03:00Z",
+          "x": 438,
+          "t": 18.3,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T12:04:00Z",
+          "x": 430,
+          "t": 18.4,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T12:05:00Z",
+          "x": 440,
+          "t": 18.5,
+          "why": ""
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T12:06:00Z",
+          "x": 410,
+          "t": 18.6,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T12:07:00Z",
+          "x": 7200,
+          "t": 18.7,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T12:08:00Z",
+          "x": 423,
+          "t": 18.8,
+          "why": ""
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T12:09:00Z",
+          "x": null,
+          "t": 18.9,
+          "why": "Missing / nonnumeric"
+        },
+        {
+          "row": 12,
+          "ts": "2026-12-01T12:10:00Z",
+          "x": -20,
+          "t": 19,
+          "why": "Outside screen"
+        },
+        {
+          "row": 13,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 428,
+          "t": 19.1,
+          "why": "Duplicate time"
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 5,
+        "factor": 0.65,
+        "limit": 100,
+        "brine": 2000,
+        "reject": 97,
+        "pressure": 50,
+        "edRemoval": 90,
+        "edEnergy": 0.1,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 75,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 100,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": {
+          "id": "ED",
+          "name": "Electrodialysis",
+          "short": "ED",
+          "descr": "Illustrative electrically driven ion removal",
+          "ids": [
+            "ED"
+          ],
+          "q": 10,
+          "cf": 277.875,
+          "qp": 8.5,
+          "qb": 1.5,
+          "cp": 27.787499999999994,
+          "cb": 1695.0375000000001,
+          "power": 1.9125743750000002,
+          "energy": 0.22500875,
+          "cost": 0.5417069323529412,
+          "recovery": 0.85,
+          "removed": 2.54255625,
+          "balance": 0,
+          "stages": [
+            {
+              "id": "ED",
+              "q": 10,
+              "cf": 277.875,
+              "r": 0.85,
+              "qp": 8.5,
+              "qb": 1.5,
+              "cp": 27.787499999999994,
+              "cb": 1695.0375000000001,
+              "removed": 2.1257437500000003,
+              "power": 1.9125743750000002,
+              "balance": 0
+            }
+          ],
+          "feasible": true,
+          "why": "Specified product, throughput and residual limits met",
+          "evaluated": 46
+        },
+        "routes": [
+          {
+            "id": "DIRECT",
+            "name": "Direct transfer",
+            "short": "Transfer",
+            "descr": "No desalination; salt concentration unchanged",
+            "ids": [],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 10,
+            "qb": 0,
+            "cp": 277.875,
+            "cb": null,
+            "power": 0,
+            "energy": 0,
+            "cost": 0.4,
+            "recovery": 1,
+            "removed": 0,
+            "balance": 0,
+            "stages": [],
+            "feasible": false,
+            "why": "Product proxy above limit"
+          },
+          {
+            "id": "RO",
+            "name": "Reverse osmosis",
+            "short": "RO",
+            "descr": "Pressure-driven membrane separation",
+            "ids": [
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 8.336250000000007,
+            "cb": 1805.2612499999998,
+            "power": 18.51851851851852,
+            "energy": 2.178649237472767,
+            "cost": 0.7761437908496732,
+            "recovery": 0.85,
+            "removed": 2.7078918749999996,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 18.51851851851852,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 46
+          },
+          {
+            "id": "ED",
+            "name": "Electrodialysis",
+            "short": "ED",
+            "descr": "Illustrative electrically driven ion removal",
+            "ids": [
+              "ED"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 27.787499999999994,
+            "cb": 1695.0375000000001,
+            "power": 1.9125743750000002,
+            "energy": 0.22500875,
+            "cost": 0.5417069323529412,
+            "recovery": 0.85,
+            "removed": 2.54255625,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 1.9125743750000002,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 46
+          },
+          {
+            "id": "RO-RO",
+            "name": "Two-pass RO",
+            "short": "RO → RO",
+            "descr": "First permeate polished through second membrane pass",
+            "ids": [
+              "RO",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.2500875000000004,
+            "cb": 1000.7002226351349,
+            "power": 34.25925925925926,
+            "energy": 4.741765987440728,
+            "cost": 1.2186658977316416,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7769431178125,
+            "balance": 4.547473508864641e-13,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 18.51851851851852,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 8.336250000000007,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.2500875000000004,
+                "cb": 54.15783750000002,
+                "removed": 0.058422524062500036,
+                "power": 15.74074074074074,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          },
+          {
+            "id": "ED-RO",
+            "name": "ED + RO polishing",
+            "short": "ED → RO",
+            "descr": "Sequential ion removal and membrane polishing",
+            "ids": [
+              "ED",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.8336250000000006,
+            "cb": 999.1809222972971,
+            "power": 17.65331511574074,
+            "energy": 2.443365413943355,
+            "cost": 0.9428578289119569,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7727270593749997,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 1.9125743750000002,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 27.787499999999994,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.8336250000000006,
+                "cb": 180.52612499999992,
+                "removed": 0.19474174687499993,
+                "power": 15.74074074074074,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          }
+        ],
+        "reason": "Lowest modeled variable operating cost among feasible routes.",
+        "medianX": 427.5,
+        "medianT": 18.35,
+        "profile": "water"
+      },
+      "plant": {
+        "equipment": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "duty": "Illustrative 10 min holdup: 1.67 m³; screening only"
+          },
+          {
+            "id": "ED-201",
+            "name": "ED separation",
+            "duty": "10.00 m³/h feed; 1.91 kW estimated electricity"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "duty": "Illustrative 10 min holdup: 1.42 m³"
+          },
+          {
+            "id": "TK-301",
+            "name": "Residual collection",
+            "duty": "Illustrative 10 min holdup: 0.25 m³; disposal eligibility unverified"
+          }
+        ],
+        "streams": [
+          {
+            "id": "S01",
+            "from": "Feed",
+            "to": "TK-101",
+            "flow": 10,
+            "tds": 277.875,
+            "salt": 2778.75
+          },
+          {
+            "id": "S02",
+            "from": "TK-101",
+            "to": "ED-201",
+            "flow": 10,
+            "tds": 277.875,
+            "salt": 2778.75
+          },
+          {
+            "id": "S03",
+            "from": "ED-201",
+            "to": "TK-301",
+            "flow": 1.5,
+            "tds": 1695.0375000000001,
+            "salt": 2542.55625
+          },
+          {
+            "id": "S04",
+            "from": "ED-201",
+            "to": "TK-401",
+            "flow": 8.5,
+            "tds": 27.787499999999994,
+            "salt": 236.19374999999997
+          }
+        ],
+        "nodes": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "x": 0,
+            "y": 0,
+            "kind": "tank"
+          },
+          {
+            "id": "ED-201",
+            "name": "ED separation",
+            "x": 2.3,
+            "y": 0,
+            "kind": "unit"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "x": 4.6,
+            "y": 0,
+            "kind": "product"
+          },
+          {
+            "id": "TK-301",
+            "name": "Residual collection",
+            "x": 4.6,
+            "y": 2.4,
+            "kind": "waste"
+          }
+        ],
+        "links": [
+          {
+            "from": "TK-101",
+            "to": "ED-201",
+            "kind": "main"
+          },
+          {
+            "from": "ED-201",
+            "to": "TK-401",
+            "kind": "main"
+          },
+          {
+            "from": "ED-201",
+            "to": "TK-301",
+            "kind": "waste"
+          }
+        ],
+        "summary": "Feed 10.00 m³/h → product 8.50 + residual 1.50 m³/h. Overall salt mass imbalance 0.00000000 g/h."
+      },
+      "stress": [
+        {
+          "name": "Baseline",
+          "pass": true,
+          "detail": "27.78750 mg/L product · 8.50 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Feed concentration +15%",
+          "pass": true,
+          "detail": "31.95562 mg/L product · 8.50 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Feed concentration −15%",
+          "pass": true,
+          "detail": "23.61937 mg/L product · 8.50 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        },
+        {
+          "name": "Separation removal −3 percentage points",
+          "pass": true,
+          "detail": "36.12375 mg/L product · 8.50 m³/h",
+          "reason": "Specified product, throughput and residual limits met"
+        }
+      ]
+    },
+    {
+      "name": "No feasible throughput",
+      "source": "synthetic challenge",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T12:00:00Z,420,18.0\n2026-12-01T12:01:00Z,431,18.1\n2026-12-01T12:02:00Z,425,18.2\n2026-12-01T12:03:00Z,438,18.3\n2026-12-01T12:04:00Z,430,18.4\n2026-12-01T12:05:00Z,440,18.5\n2026-12-01T12:06:00Z,410,18.6\n2026-12-01T12:07:00Z,7200,18.7\n2026-12-01T12:08:00Z,423,18.8\n2026-12-01T12:09:00Z,,18.9\n2026-12-01T12:10:00Z,-20,19.0\n2026-12-01T12:02:00Z,428,19.1",
+      "mapping": {
+        "profile": "water",
+        "time": 0,
+        "x": 1,
+        "t": 2,
+        "xu": "us",
+        "tu": "C"
+      },
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T12:00:00Z",
+          "x": 420,
+          "t": 18,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T12:01:00Z",
+          "x": 431,
+          "t": 18.1,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 425,
+          "t": 18.2,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T12:03:00Z",
+          "x": 438,
+          "t": 18.3,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T12:04:00Z",
+          "x": 430,
+          "t": 18.4,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T12:05:00Z",
+          "x": 440,
+          "t": 18.5,
+          "why": ""
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T12:06:00Z",
+          "x": 410,
+          "t": 18.6,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T12:07:00Z",
+          "x": 7200,
+          "t": 18.7,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T12:08:00Z",
+          "x": 423,
+          "t": 18.8,
+          "why": ""
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T12:09:00Z",
+          "x": null,
+          "t": 18.9,
+          "why": "Missing / nonnumeric"
+        },
+        {
+          "row": 12,
+          "ts": "2026-12-01T12:10:00Z",
+          "x": -20,
+          "t": 19,
+          "why": "Outside screen"
+        },
+        {
+          "row": 13,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 428,
+          "t": 19.1,
+          "why": "Duplicate time"
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 9,
+        "factor": 0.65,
+        "limit": 1,
+        "brine": 2000,
+        "reject": 97,
+        "pressure": 10,
+        "edRemoval": 90,
+        "edEnergy": 2,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 75,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 100,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": null,
+        "routes": [
+          {
+            "id": "DIRECT",
+            "name": "Direct transfer",
+            "short": "Transfer",
+            "descr": "No desalination; salt concentration unchanged",
+            "ids": [],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 10,
+            "qb": 0,
+            "cp": 277.875,
+            "cb": null,
+            "power": 0,
+            "energy": 0,
+            "cost": 0.4,
+            "recovery": 1,
+            "removed": 0,
+            "balance": 0,
+            "stages": [],
+            "feasible": false,
+            "why": "Product proxy above limit"
+          },
+          {
+            "id": "RO",
+            "name": "Reverse osmosis",
+            "short": "RO",
+            "descr": "Pressure-driven membrane separation",
+            "ids": [
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 8.336250000000007,
+            "cb": 1805.2612499999998,
+            "power": 3.7037037037037037,
+            "energy": 0.4357298474945534,
+            "cost": 0.5669934640522876,
+            "recovery": 0.85,
+            "removed": 2.7078918749999996,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: Product proxy above limit",
+            "evaluated": 46
+          },
+          {
+            "id": "ED",
+            "name": "Electrodialysis",
+            "short": "ED",
+            "descr": "Illustrative electrically driven ion removal",
+            "ids": [
+              "ED"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 27.787499999999994,
+            "cb": 1695.0375000000001,
+            "power": 5.951487500000001,
+            "energy": 0.7001750000000001,
+            "cost": 0.5987268823529411,
+            "recovery": 0.85,
+            "removed": 2.54255625,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: Product proxy above limit",
+            "evaluated": 46
+          },
+          {
+            "id": "RO-RO",
+            "name": "Two-pass RO",
+            "short": "RO → RO",
+            "descr": "First permeate polished through second membrane pass",
+            "ids": [
+              "RO",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.2500875000000004,
+            "cb": 1000.7002226351349,
+            "power": 6.851851851851852,
+            "energy": 0.9483531974881456,
+            "cost": 0.7634563629373319,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7769431178125,
+            "balance": 4.547473508864641e-13,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 8.336250000000007,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.2500875000000004,
+                "cb": 54.15783750000002,
+                "removed": 0.058422524062500036,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: Product flow below minimum",
+            "evaluated": 2116
+          },
+          {
+            "id": "ED-RO",
+            "name": "ED + RO polishing",
+            "short": "ED → RO",
+            "descr": "Sequential ion removal and membrane polishing",
+            "ids": [
+              "ED",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.8336250000000006,
+            "cb": 999.1809222972971,
+            "power": 9.09963564814815,
+            "energy": 1.2594651416122007,
+            "cost": 0.8007897962322184,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7727270593749997,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 27.787499999999994,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.8336250000000006,
+                "cb": 180.52612499999992,
+                "removed": 0.19474174687499993,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: Product flow below minimum",
+            "evaluated": 2116
+          }
+        ],
+        "reason": "No candidate satisfies the stated constraints.",
+        "medianX": 427.5,
+        "medianT": 18.35,
+        "profile": "water"
+      },
+      "plant": null,
+      "stress": []
+    },
+    {
+      "name": "No feasible residual",
+      "source": "synthetic challenge",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T12:00:00Z,420,18.0\n2026-12-01T12:01:00Z,431,18.1\n2026-12-01T12:02:00Z,425,18.2\n2026-12-01T12:03:00Z,438,18.3\n2026-12-01T12:04:00Z,430,18.4\n2026-12-01T12:05:00Z,440,18.5\n2026-12-01T12:06:00Z,410,18.6\n2026-12-01T12:07:00Z,7200,18.7\n2026-12-01T12:08:00Z,423,18.8\n2026-12-01T12:09:00Z,,18.9\n2026-12-01T12:10:00Z,-20,19.0\n2026-12-01T12:02:00Z,428,19.1",
+      "mapping": {
+        "profile": "water",
+        "time": 0,
+        "x": 1,
+        "t": 2,
+        "xu": "us",
+        "tu": "C"
+      },
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T12:00:00Z",
+          "x": 420,
+          "t": 18,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T12:01:00Z",
+          "x": 431,
+          "t": 18.1,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 425,
+          "t": 18.2,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T12:03:00Z",
+          "x": 438,
+          "t": 18.3,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T12:04:00Z",
+          "x": 430,
+          "t": 18.4,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T12:05:00Z",
+          "x": 440,
+          "t": 18.5,
+          "why": ""
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T12:06:00Z",
+          "x": 410,
+          "t": 18.6,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T12:07:00Z",
+          "x": 7200,
+          "t": 18.7,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T12:08:00Z",
+          "x": 423,
+          "t": 18.8,
+          "why": ""
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T12:09:00Z",
+          "x": null,
+          "t": 18.9,
+          "why": "Missing / nonnumeric"
+        },
+        {
+          "row": 12,
+          "ts": "2026-12-01T12:10:00Z",
+          "x": -20,
+          "t": 19,
+          "why": "Outside screen"
+        },
+        {
+          "row": 13,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 428,
+          "t": 19.1,
+          "why": "Duplicate time"
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 5,
+        "factor": 0.65,
+        "limit": 1,
+        "brine": 10,
+        "reject": 97,
+        "pressure": 10,
+        "edRemoval": 90,
+        "edEnergy": 2,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 75,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 100,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": null,
+        "routes": [
+          {
+            "id": "DIRECT",
+            "name": "Direct transfer",
+            "short": "Transfer",
+            "descr": "No desalination; salt concentration unchanged",
+            "ids": [],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 10,
+            "qb": 0,
+            "cp": 277.875,
+            "cb": null,
+            "power": 0,
+            "energy": 0,
+            "cost": 0.4,
+            "recovery": 1,
+            "removed": 0,
+            "balance": 0,
+            "stages": [],
+            "feasible": false,
+            "why": "Product proxy above limit"
+          },
+          {
+            "id": "RO",
+            "name": "Reverse osmosis",
+            "short": "RO",
+            "descr": "Pressure-driven membrane separation",
+            "ids": [
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 8.336250000000007,
+            "cb": 1805.2612499999998,
+            "power": 3.7037037037037037,
+            "energy": 0.4357298474945534,
+            "cost": 0.5669934640522876,
+            "recovery": 0.85,
+            "removed": 2.7078918749999996,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: Product proxy above limit",
+            "evaluated": 46
+          },
+          {
+            "id": "ED",
+            "name": "Electrodialysis",
+            "short": "ED",
+            "descr": "Illustrative electrically driven ion removal",
+            "ids": [
+              "ED"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 27.787499999999994,
+            "cb": 1695.0375000000001,
+            "power": 5.951487500000001,
+            "energy": 0.7001750000000001,
+            "cost": 0.5987268823529411,
+            "recovery": 0.85,
+            "removed": 2.54255625,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: Product proxy above limit",
+            "evaluated": 46
+          },
+          {
+            "id": "RO-RO",
+            "name": "Two-pass RO",
+            "short": "RO → RO",
+            "descr": "First permeate polished through second membrane pass",
+            "ids": [
+              "RO",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.2500875000000004,
+            "cb": 1000.7002226351349,
+            "power": 6.851851851851852,
+            "energy": 0.9483531974881456,
+            "cost": 0.7634563629373319,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7769431178125,
+            "balance": 4.547473508864641e-13,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 8.336250000000007,
+                "cb": 1805.2612499999998,
+                "removed": 2.291079375,
+                "power": 3.7037037037037037,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 8.336250000000007,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.2500875000000004,
+                "cb": 54.15783750000002,
+                "removed": 0.058422524062500036,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: At least one residual proxy above limit",
+            "evaluated": 2116
+          },
+          {
+            "id": "ED-RO",
+            "name": "ED + RO polishing",
+            "short": "ED → RO",
+            "descr": "Sequential ion removal and membrane polishing",
+            "ids": [
+              "ED",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 277.875,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.8336250000000006,
+            "cb": 999.1809222972971,
+            "power": 9.09963564814815,
+            "energy": 1.2594651416122007,
+            "cost": 0.8007897962322184,
+            "recovery": 0.7224999999999999,
+            "removed": 2.7727270593749997,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 277.875,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 27.787499999999994,
+                "cb": 1695.0375000000001,
+                "removed": 2.1257437500000003,
+                "power": 5.951487500000001,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 27.787499999999994,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.8336250000000006,
+                "cb": 180.52612499999992,
+                "removed": 0.19474174687499993,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": false,
+            "why": "No feasible setting; example: At least one residual proxy above limit",
+            "evaluated": 2116
+          }
+        ],
+        "reason": "No candidate satisfies the stated constraints.",
+        "medianX": 427.5,
+        "medianT": 18.35,
+        "profile": "water"
+      },
+      "plant": null,
+      "stress": []
+    },
+    {
+      "name": "Heat pump",
+      "source": "synthetic challenge",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T12:00:00Z,5,65.0\n2026-12-01T12:01:00Z,5.1,65.2\n2026-12-01T12:02:00Z,5.2,65.4\n2026-12-01T12:03:00Z,4.9,65.6\n2026-12-01T12:04:00Z,5,65.8\n2026-12-01T12:05:00Z,5.1,66.0\n2026-12-01T12:06:00Z,5.2,66.2\n2026-12-01T12:07:00Z,32,66.4\n2026-12-01T12:08:00Z,5.1,66.6\n2026-12-01T12:09:00Z,,66.8\n2026-12-01T12:10:00Z,-1,67.0\n2026-12-01T12:02:00Z,5,67.2",
+      "mapping": {
+        "profile": "heat",
+        "time": 0,
+        "x": 1,
+        "t": 2,
+        "xu": "m3h",
+        "tu": "C"
+      },
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T12:00:00Z",
+          "x": 5,
+          "t": 65,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T12:01:00Z",
+          "x": 5.1,
+          "t": 65.2,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 5.2,
+          "t": 65.4,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T12:03:00Z",
+          "x": 4.9,
+          "t": 65.6,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T12:04:00Z",
+          "x": 5,
+          "t": 65.8,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T12:05:00Z",
+          "x": 5.1,
+          "t": 66,
+          "why": ""
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T12:06:00Z",
+          "x": 5.2,
+          "t": 66.2,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T12:07:00Z",
+          "x": 32,
+          "t": 66.4,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T12:08:00Z",
+          "x": 5.1,
+          "t": 66.6,
+          "why": ""
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T12:09:00Z",
+          "x": null,
+          "t": 66.8,
+          "why": "Missing / nonnumeric"
+        },
+        {
+          "row": 12,
+          "ts": "2026-12-01T12:10:00Z",
+          "x": -1,
+          "t": 67,
+          "why": "Outside screen"
+        },
+        {
+          "row": 13,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 5,
+          "t": 67.2,
+          "why": "Duplicate time"
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 5,
+        "factor": 0.65,
+        "limit": 100,
+        "brine": 2000,
+        "reject": 97,
+        "pressure": 10,
+        "edRemoval": 90,
+        "edEnergy": 2,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 75,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 100,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": {
+          "id": "HP",
+          "name": "Heat pump",
+          "short": "HP",
+          "descr": "Electric temperature lift; screening COP",
+          "feasible": true,
+          "why": "Source duty and modeled heat pump COP meet target",
+          "q": 5.1,
+          "t": 65.69999999999999,
+          "output": 100,
+          "sourceOut": 54.12603984561659,
+          "power": 31.46286595245961,
+          "cost": 0.03775543914295153,
+          "cop": 3.17835,
+          "balance": 0,
+          "capacity": 265.25061077191447,
+          "sink": 75
+        },
+        "routes": [
+          {
+            "id": "HX",
+            "name": "Direct heat exchange",
+            "short": "HX",
+            "descr": "Uses available source heat without temperature lift",
+            "feasible": false,
+            "why": "Source too cool for required sink outlet",
+            "q": 5.1,
+            "t": 65.69999999999999,
+            "output": 0,
+            "sourceOut": 65.69999999999999,
+            "power": 0,
+            "cost": 0,
+            "cop": null,
+            "balance": 0,
+            "capacity": 0,
+            "sink": 75
+          },
+          {
+            "id": "HP",
+            "name": "Heat pump",
+            "short": "HP",
+            "descr": "Electric temperature lift; screening COP",
+            "feasible": true,
+            "why": "Source duty and modeled heat pump COP meet target",
+            "q": 5.1,
+            "t": 65.69999999999999,
+            "output": 100,
+            "sourceOut": 54.12603984561659,
+            "power": 31.46286595245961,
+            "cost": 0.03775543914295153,
+            "cop": 3.17835,
+            "balance": 0,
+            "capacity": 265.25061077191447,
+            "sink": 75
+          }
+        ],
+        "reason": "Lowest modeled variable operating cost among feasible routes.",
+        "medianX": 5.1,
+        "medianT": 65.69999999999999,
+        "profile": "heat"
+      },
+      "plant": {
+        "equipment": [
+          {
+            "id": "SRC-101",
+            "name": "Hot source",
+            "duty": "5.10 m³/h at 65.7 °C"
+          },
+          {
+            "id": "HP-201",
+            "name": "Heat pump",
+            "duty": "100.0 kW duty; 31.46 kW electricity"
+          },
+          {
+            "id": "SNK-401",
+            "name": "Process heat",
+            "duty": "100.0 kW at 75.0 °C target"
+          },
+          {
+            "id": "RET-301",
+            "name": "Source return",
+            "duty": "54.1 °C; 5.10 m³/h"
+          }
+        ],
+        "streams": [
+          {
+            "id": "H01",
+            "from": "SRC-101",
+            "to": "HP-201",
+            "flow": 5.1,
+            "temp": 65.69999999999999,
+            "duty": null
+          },
+          {
+            "id": "H02",
+            "from": "HP-201",
+            "to": "RET-301",
+            "flow": 5.1,
+            "temp": 54.12603984561659,
+            "duty": 68.53713404754039
+          },
+          {
+            "id": "H03",
+            "from": "HP-201",
+            "to": "SNK-401",
+            "flow": null,
+            "temp": 75,
+            "duty": 100
+          },
+          {
+            "id": "E01",
+            "from": "Electricity",
+            "to": "HP-201",
+            "flow": null,
+            "temp": null,
+            "duty": 31.46286595245961
+          }
+        ],
+        "nodes": [
+          {
+            "id": "SRC-101",
+            "name": "Hot source",
+            "x": 0,
+            "y": 0,
+            "kind": "tank"
+          },
+          {
+            "id": "HP-201",
+            "name": "Heat pump",
+            "x": 3,
+            "y": 0,
+            "kind": "unit"
+          },
+          {
+            "id": "SNK-401",
+            "name": "Process heat",
+            "x": 6,
+            "y": 0,
+            "kind": "product"
+          },
+          {
+            "id": "RET-301",
+            "name": "Source return",
+            "x": 6,
+            "y": 2.4,
+            "kind": "waste"
+          }
+        ],
+        "links": [
+          {
+            "from": "SRC-101",
+            "to": "HP-201",
+            "kind": "main"
+          },
+          {
+            "from": "HP-201",
+            "to": "SNK-401",
+            "kind": "main"
+          },
+          {
+            "from": "HP-201",
+            "to": "RET-301",
+            "kind": "waste"
+          }
+        ],
+        "summary": "Delivered heat 100.00 kW = source extraction 68.54 + electrical input 31.46 kW. Sink-side flow unspecified."
+      },
+      "stress": [
+        {
+          "name": "Baseline",
+          "pass": true,
+          "detail": "100.0 kW available · 54.1 °C return",
+          "reason": "Source duty and modeled heat pump COP meet target"
+        },
+        {
+          "name": "Source temperature −5°C",
+          "pass": true,
+          "detail": "100.0 kW available · 49.1 °C return",
+          "reason": "Source duty and modeled heat pump COP meet target"
+        },
+        {
+          "name": "Source temperature +5°C",
+          "pass": true,
+          "detail": "100.0 kW available · 59.1 °C return",
+          "reason": "Source duty and modeled heat pump COP meet target"
+        },
+        {
+          "name": "Source flow −15%",
+          "pass": true,
+          "detail": "100.0 kW available · 52.1 °C return",
+          "reason": "Source duty and modeled heat pump COP meet target"
+        }
+      ]
+    },
+    {
+      "name": "Direct heat exchange",
+      "source": "synthetic challenge",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T12:00:00Z,5,65.0\n2026-12-01T12:01:00Z,5.1,65.2\n2026-12-01T12:02:00Z,5.2,65.4\n2026-12-01T12:03:00Z,4.9,65.6\n2026-12-01T12:04:00Z,5,65.8\n2026-12-01T12:05:00Z,5.1,66.0\n2026-12-01T12:06:00Z,5.2,66.2\n2026-12-01T12:07:00Z,32,66.4\n2026-12-01T12:08:00Z,5.1,66.6\n2026-12-01T12:09:00Z,,66.8\n2026-12-01T12:10:00Z,-1,67.0\n2026-12-01T12:02:00Z,5,67.2",
+      "mapping": {
+        "profile": "heat",
+        "time": 0,
+        "x": 1,
+        "t": 2,
+        "xu": "m3h",
+        "tu": "C"
+      },
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T12:00:00Z",
+          "x": 5,
+          "t": 65,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T12:01:00Z",
+          "x": 5.1,
+          "t": 65.2,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 5.2,
+          "t": 65.4,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T12:03:00Z",
+          "x": 4.9,
+          "t": 65.6,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T12:04:00Z",
+          "x": 5,
+          "t": 65.8,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T12:05:00Z",
+          "x": 5.1,
+          "t": 66,
+          "why": ""
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T12:06:00Z",
+          "x": 5.2,
+          "t": 66.2,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T12:07:00Z",
+          "x": 32,
+          "t": 66.4,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T12:08:00Z",
+          "x": 5.1,
+          "t": 66.6,
+          "why": ""
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T12:09:00Z",
+          "x": null,
+          "t": 66.8,
+          "why": "Missing / nonnumeric"
+        },
+        {
+          "row": 12,
+          "ts": "2026-12-01T12:10:00Z",
+          "x": -1,
+          "t": 67,
+          "why": "Outside screen"
+        },
+        {
+          "row": 13,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 5,
+          "t": 67.2,
+          "why": "Duplicate time"
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 5,
+        "factor": 0.65,
+        "limit": 100,
+        "brine": 2000,
+        "reject": 97,
+        "pressure": 10,
+        "edRemoval": 90,
+        "edEnergy": 2,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 55,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 100,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": {
+          "id": "HX",
+          "name": "Direct heat exchange",
+          "short": "HX",
+          "descr": "Uses available source heat without temperature lift",
+          "feasible": true,
+          "why": "Both temperature approaches and required duty met",
+          "q": 5.1,
+          "t": 65.69999999999999,
+          "output": 100,
+          "sourceOut": 48.8128623698283,
+          "power": 0,
+          "cost": 0,
+          "cop": null,
+          "balance": 0,
+          "capacity": 181.7951666666666,
+          "sink": 55
+        },
+        "routes": [
+          {
+            "id": "HX",
+            "name": "Direct heat exchange",
+            "short": "HX",
+            "descr": "Uses available source heat without temperature lift",
+            "feasible": true,
+            "why": "Both temperature approaches and required duty met",
+            "q": 5.1,
+            "t": 65.69999999999999,
+            "output": 100,
+            "sourceOut": 48.8128623698283,
+            "power": 0,
+            "cost": 0,
+            "cop": null,
+            "balance": 0,
+            "capacity": 181.7951666666666,
+            "sink": 55
+          },
+          {
+            "id": "HP",
+            "name": "Heat pump",
+            "short": "HP",
+            "descr": "Electric temperature lift; screening COP",
+            "feasible": true,
+            "why": "Source duty and modeled heat pump COP meet target",
+            "q": 5.1,
+            "t": 65.69999999999999,
+            "output": 100,
+            "sourceOut": 52.19214850323601,
+            "power": 20.011006053329336,
+            "cost": 0.0240132072639952,
+            "cop": 4.997249999999999,
+            "balance": 0,
+            "capacity": 227.2752258740383,
+            "sink": 55
+          }
+        ],
+        "reason": "Lowest modeled variable operating cost among feasible routes.",
+        "medianX": 5.1,
+        "medianT": 65.69999999999999,
+        "profile": "heat"
+      },
+      "plant": {
+        "equipment": [
+          {
+            "id": "SRC-101",
+            "name": "Hot source",
+            "duty": "5.10 m³/h at 65.7 °C"
+          },
+          {
+            "id": "HX-201",
+            "name": "Direct heat exchange",
+            "duty": "100.0 kW duty; 0.00 kW electricity"
+          },
+          {
+            "id": "SNK-401",
+            "name": "Process heat",
+            "duty": "100.0 kW at 55.0 °C target"
+          },
+          {
+            "id": "RET-301",
+            "name": "Source return",
+            "duty": "48.8 °C; 5.10 m³/h"
+          }
+        ],
+        "streams": [
+          {
+            "id": "H01",
+            "from": "SRC-101",
+            "to": "HX-201",
+            "flow": 5.1,
+            "temp": 65.69999999999999,
+            "duty": null
+          },
+          {
+            "id": "H02",
+            "from": "HX-201",
+            "to": "RET-301",
+            "flow": 5.1,
+            "temp": 48.8128623698283,
+            "duty": 100
+          },
+          {
+            "id": "H03",
+            "from": "HX-201",
+            "to": "SNK-401",
+            "flow": null,
+            "temp": 55,
+            "duty": 100
+          },
+          {
+            "id": "E01",
+            "from": "Electricity",
+            "to": "HX-201",
+            "flow": null,
+            "temp": null,
+            "duty": 0
+          }
+        ],
+        "nodes": [
+          {
+            "id": "SRC-101",
+            "name": "Hot source",
+            "x": 0,
+            "y": 0,
+            "kind": "tank"
+          },
+          {
+            "id": "HX-201",
+            "name": "Direct heat exchange",
+            "x": 3,
+            "y": 0,
+            "kind": "unit"
+          },
+          {
+            "id": "SNK-401",
+            "name": "Process heat",
+            "x": 6,
+            "y": 0,
+            "kind": "product"
+          },
+          {
+            "id": "RET-301",
+            "name": "Source return",
+            "x": 6,
+            "y": 2.4,
+            "kind": "waste"
+          }
+        ],
+        "links": [
+          {
+            "from": "SRC-101",
+            "to": "HX-201",
+            "kind": "main"
+          },
+          {
+            "from": "HX-201",
+            "to": "SNK-401",
+            "kind": "main"
+          },
+          {
+            "from": "HX-201",
+            "to": "RET-301",
+            "kind": "waste"
+          }
+        ],
+        "summary": "Delivered heat 100.00 kW = source extraction 100.00 + electrical input 0.00 kW. Sink-side flow unspecified."
+      },
+      "stress": [
+        {
+          "name": "Baseline",
+          "pass": true,
+          "detail": "100.0 kW available · 48.8 °C return",
+          "reason": "Both temperature approaches and required duty met"
+        },
+        {
+          "name": "Source temperature −5°C",
+          "pass": true,
+          "detail": "100.0 kW available · 43.8 °C return",
+          "reason": "Both temperature approaches and required duty met"
+        },
+        {
+          "name": "Source temperature +5°C",
+          "pass": true,
+          "detail": "100.0 kW available · 53.8 °C return",
+          "reason": "Both temperature approaches and required duty met"
+        },
+        {
+          "name": "Source flow −15%",
+          "pass": true,
+          "detail": "100.0 kW available · 45.8 °C return",
+          "reason": "Both temperature approaches and required duty met"
+        }
+      ]
+    },
+    {
+      "name": "Insufficient duty",
+      "source": "synthetic challenge",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T12:00:00Z,5,65.0\n2026-12-01T12:01:00Z,5.1,65.2\n2026-12-01T12:02:00Z,5.2,65.4\n2026-12-01T12:03:00Z,4.9,65.6\n2026-12-01T12:04:00Z,5,65.8\n2026-12-01T12:05:00Z,5.1,66.0\n2026-12-01T12:06:00Z,5.2,66.2\n2026-12-01T12:07:00Z,32,66.4\n2026-12-01T12:08:00Z,5.1,66.6\n2026-12-01T12:09:00Z,,66.8\n2026-12-01T12:10:00Z,-1,67.0\n2026-12-01T12:02:00Z,5,67.2",
+      "mapping": {
+        "profile": "heat",
+        "time": 0,
+        "x": 1,
+        "t": 2,
+        "xu": "m3h",
+        "tu": "C"
+      },
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T12:00:00Z",
+          "x": 5,
+          "t": 65,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T12:01:00Z",
+          "x": 5.1,
+          "t": 65.2,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 5.2,
+          "t": 65.4,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T12:03:00Z",
+          "x": 4.9,
+          "t": 65.6,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T12:04:00Z",
+          "x": 5,
+          "t": 65.8,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T12:05:00Z",
+          "x": 5.1,
+          "t": 66,
+          "why": ""
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T12:06:00Z",
+          "x": 5.2,
+          "t": 66.2,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T12:07:00Z",
+          "x": 32,
+          "t": 66.4,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T12:08:00Z",
+          "x": 5.1,
+          "t": 66.6,
+          "why": ""
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T12:09:00Z",
+          "x": null,
+          "t": 66.8,
+          "why": "Missing / nonnumeric"
+        },
+        {
+          "row": 12,
+          "ts": "2026-12-01T12:10:00Z",
+          "x": -1,
+          "t": 67,
+          "why": "Outside screen"
+        },
+        {
+          "row": 13,
+          "ts": "2026-12-01T12:02:00Z",
+          "x": 5,
+          "t": 67.2,
+          "why": "Duplicate time"
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 5,
+        "factor": 0.65,
+        "limit": 100,
+        "brine": 2000,
+        "reject": 97,
+        "pressure": 10,
+        "edRemoval": 90,
+        "edEnergy": 2,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 75,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 50000,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": null,
+        "routes": [
+          {
+            "id": "HX",
+            "name": "Direct heat exchange",
+            "short": "HX",
+            "descr": "Uses available source heat without temperature lift",
+            "feasible": false,
+            "why": "Source too cool for required sink outlet",
+            "q": 5.1,
+            "t": 65.69999999999999,
+            "output": 0,
+            "sourceOut": 65.69999999999999,
+            "power": 0,
+            "cost": 0,
+            "cop": null,
+            "balance": 0,
+            "capacity": 0,
+            "sink": 75
+          },
+          {
+            "id": "HP",
+            "name": "Heat pump",
+            "short": "HP",
+            "descr": "Electric temperature lift; screening COP",
+            "feasible": false,
+            "why": "Source heat insufficient for target duty",
+            "q": 5.1,
+            "t": 65.69999999999999,
+            "output": 265.25061077191447,
+            "sourceOut": 35,
+            "power": 83.45544410524784,
+            "cost": 0.03775543914295153,
+            "cop": 3.17835,
+            "balance": 0,
+            "capacity": 265.25061077191447,
+            "sink": 75
+          }
+        ],
+        "reason": "No candidate satisfies the stated constraints.",
+        "medianX": 5.1,
+        "medianT": 65.69999999999999,
+        "profile": "heat"
+      },
+      "plant": null,
+      "stress": []
+    },
+    {
+      "name": "USGS archived-input run",
+      "source": [
+        "https://waterdata.usgs.gov/md/nwis/uv/?site_no=01646500",
+        "https://waterdata.usgs.gov/nwis/uv/?referred_module=sw&site_no=01646500"
+      ],
+      "raw": "timestamp,specific_conductance,temperature\n2026-12-26T23:50:00-05:00,192,7.9\n2026-12-27T19:50:00-05:00,190,7",
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-26T23:50:00-05:00",
+          "x": 192,
+          "t": 7.9,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-27T19:50:00-05:00",
+          "x": 190,
+          "t": 7,
+          "why": ""
+        }
+      ],
+      "params": {
+        "flow": 10,
+        "minFlow": 5,
+        "factor": 0.65,
+        "limit": 100,
+        "brine": 2000,
+        "reject": 97,
+        "pressure": 10,
+        "edRemoval": 90,
+        "edEnergy": 2,
+        "feedCost": 0.4,
+        "wasteCost": 0.25,
+        "sink": 75,
+        "sinkIn": 25,
+        "outlet": 35,
+        "approach": 5,
+        "demand": 100,
+        "carnot": 45,
+        "electricity": 0.12
+      },
+      "result": {
+        "best": {
+          "id": "ED",
+          "name": "Electrodialysis",
+          "short": "ED",
+          "descr": "Illustrative electrically driven ion removal",
+          "ids": [
+            "ED"
+          ],
+          "q": 10,
+          "cf": 124.15,
+          "qp": 8.5,
+          "qb": 1.5,
+          "cp": 12.414999999999997,
+          "cb": 757.315,
+          "power": 3.5994950000000006,
+          "energy": 0.42347000000000007,
+          "cost": 0.5655222823529412,
+          "recovery": 0.85,
+          "removed": 1.1359725,
+          "balance": 0,
+          "stages": [
+            {
+              "id": "ED",
+              "q": 10,
+              "cf": 124.15,
+              "r": 0.85,
+              "qp": 8.5,
+              "qb": 1.5,
+              "cp": 12.414999999999997,
+              "cb": 757.315,
+              "removed": 0.9497475000000002,
+              "power": 3.5994950000000006,
+              "balance": 0
+            }
+          ],
+          "feasible": true,
+          "why": "Specified product, throughput and residual limits met",
+          "evaluated": 46
+        },
+        "routes": [
+          {
+            "id": "DIRECT",
+            "name": "Direct transfer",
+            "short": "Transfer",
+            "descr": "No desalination; salt concentration unchanged",
+            "ids": [],
+            "q": 10,
+            "cf": 124.15,
+            "qp": 10,
+            "qb": 0,
+            "cp": 124.15,
+            "cb": null,
+            "power": 0,
+            "energy": 0,
+            "cost": 0.4,
+            "recovery": 1,
+            "removed": 0,
+            "balance": 0,
+            "stages": [],
+            "feasible": false,
+            "why": "Product proxy above limit"
+          },
+          {
+            "id": "RO",
+            "name": "Reverse osmosis",
+            "short": "RO",
+            "descr": "Pressure-driven membrane separation",
+            "ids": [
+              "RO"
+            ],
+            "q": 10,
+            "cf": 124.15,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 3.7245000000000035,
+            "cb": 806.5611666666667,
+            "power": 3.7037037037037037,
+            "energy": 0.4357298474945534,
+            "cost": 0.5669934640522876,
+            "recovery": 0.85,
+            "removed": 1.20984175,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 124.15,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 3.7245000000000035,
+                "cb": 806.5611666666667,
+                "removed": 1.02361675,
+                "power": 3.7037037037037037,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 46
+          },
+          {
+            "id": "ED",
+            "name": "Electrodialysis",
+            "short": "ED",
+            "descr": "Illustrative electrically driven ion removal",
+            "ids": [
+              "ED"
+            ],
+            "q": 10,
+            "cf": 124.15,
+            "qp": 8.5,
+            "qb": 1.5,
+            "cp": 12.414999999999997,
+            "cb": 757.315,
+            "power": 3.5994950000000006,
+            "energy": 0.42347000000000007,
+            "cost": 0.5655222823529412,
+            "recovery": 0.85,
+            "removed": 1.1359725,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 124.15,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 12.414999999999997,
+                "cb": 757.315,
+                "removed": 0.9497475000000002,
+                "power": 3.5994950000000006,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 46
+          },
+          {
+            "id": "RO-RO",
+            "name": "Two-pass RO",
+            "short": "RO → RO",
+            "descr": "First permeate polished through second membrane pass",
+            "ids": [
+              "RO",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 124.15,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.11173500000000021,
+            "cb": 447.09647373873867,
+            "power": 6.851851851851852,
+            "energy": 0.9483531974881456,
+            "cost": 0.7634563629373319,
+            "recovery": 0.7224999999999999,
+            "removed": 1.240692714625,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "RO",
+                "q": 10,
+                "cf": 124.15,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 3.7245000000000035,
+                "cb": 806.5611666666667,
+                "removed": 1.02361675,
+                "power": 3.7037037037037037,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 3.7245000000000035,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.11173500000000021,
+                "cb": 24.196835000000014,
+                "removed": 0.02610222712500002,
+                "power": 3.1481481481481484,
+                "balance": 0
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          },
+          {
+            "id": "ED-RO",
+            "name": "ED + RO polishing",
+            "short": "ED → RO",
+            "descr": "Sequential ion removal and membrane polishing",
+            "ids": [
+              "ED",
+              "RO"
+            ],
+            "q": 10,
+            "cf": 124.15,
+            "qp": 7.225,
+            "qb": 2.7750000000000004,
+            "cp": 0.3724500000000002,
+            "cb": 446.4176752252252,
+            "power": 6.747643148148149,
+            "energy": 0.9339298474945535,
+            "cost": 0.7617255609381006,
+            "recovery": 0.7224999999999999,
+            "removed": 1.23880904875,
+            "balance": 0,
+            "stages": [
+              {
+                "id": "ED",
+                "q": 10,
+                "cf": 124.15,
+                "r": 0.85,
+                "qp": 8.5,
+                "qb": 1.5,
+                "cp": 12.414999999999997,
+                "cb": 757.315,
+                "removed": 0.9497475000000002,
+                "power": 3.5994950000000006,
+                "balance": 0
+              },
+              {
+                "id": "RO",
+                "q": 8.5,
+                "cf": 12.414999999999997,
+                "r": 0.85,
+                "qp": 7.225,
+                "qb": 1.2750000000000004,
+                "cp": 0.3724500000000002,
+                "cb": 80.65611666666662,
+                "removed": 0.08700742374999998,
+                "power": 3.1481481481481484,
+                "balance": 1.4210854715202004e-14
+              }
+            ],
+            "feasible": true,
+            "why": "Specified product, throughput and residual limits met",
+            "evaluated": 2116
+          }
+        ],
+        "reason": "Lowest modeled variable operating cost among feasible routes.",
+        "medianX": 191,
+        "medianT": 7.45,
+        "profile": "water"
+      },
+      "plant": {
+        "equipment": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "duty": "Illustrative 10 min holdup: 1.67 m³; screening only"
+          },
+          {
+            "id": "ED-201",
+            "name": "ED separation",
+            "duty": "10.00 m³/h feed; 3.60 kW estimated electricity"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "duty": "Illustrative 10 min holdup: 1.42 m³"
+          },
+          {
+            "id": "TK-301",
+            "name": "Residual collection",
+            "duty": "Illustrative 10 min holdup: 0.25 m³; disposal eligibility unverified"
+          }
+        ],
+        "streams": [
+          {
+            "id": "S01",
+            "from": "Feed",
+            "to": "TK-101",
+            "flow": 10,
+            "tds": 124.15,
+            "salt": 1241.5
+          },
+          {
+            "id": "S02",
+            "from": "TK-101",
+            "to": "ED-201",
+            "flow": 10,
+            "tds": 124.15,
+            "salt": 1241.5
+          },
+          {
+            "id": "S03",
+            "from": "ED-201",
+            "to": "TK-301",
+            "flow": 1.5,
+            "tds": 757.315,
+            "salt": 1135.9725
+          },
+          {
+            "id": "S04",
+            "from": "ED-201",
+            "to": "TK-401",
+            "flow": 8.5,
+            "tds": 12.414999999999997,
+            "salt": 105.52749999999997
+          }
+        ],
+        "nodes": [
+          {
+            "id": "TK-101",
+            "name": "Feed buffer",
+            "x": 0,
+            "y": 0,
+            "kind": "tank"
+          },
+          {
+            "id": "ED-201",
+            "name": "ED separation",
+            "x": 2.3,
+            "y": 0,
+            "kind": "unit"
+          },
+          {
+            "id": "TK-401",
+            "name": "Product tank",
+            "x": 4.6,
+            "y": 0,
+            "kind": "product"
+          },
+          {
+            "id": "TK-301",
+            "name": "Residual collection",
+            "x": 4.6,
+            "y": 2.4,
+            "kind": "waste"
+          }
+        ],
+        "links": [
+          {
+            "from": "TK-101",
+            "to": "ED-201",
+            "kind": "main"
+          },
+          {
+            "from": "ED-201",
+            "to": "TK-401",
+            "kind": "main"
+          },
+          {
+            "from": "ED-201",
+            "to": "TK-301",
+            "kind": "waste"
+          }
+        ],
+        "summary": "Feed 10.00 m³/h → product 8.50 + residual 1.50 m³/h. Overall salt mass imbalance 0.00000000 g/h."
+      }
+    },
+    {
+      "name": "carbon",
+      "source": "synthetic",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T13:00:00Z,1000.0,14.85\n2026-12-01T13:01:00Z,1020.0,15.00\n2026-12-01T13:02:00Z,990.0,15.15\n2026-12-01T13:03:00Z,1010.0,14.85\n2026-12-01T13:04:00Z,1000.0,15.00\n2026-12-01T13:05:00Z,12000.0,15.15\n2026-12-01T13:06:00Z,1030.0,14.85\n2026-12-01T13:07:00Z,,15.00\n2026-12-01T13:08:00Z,-1000.0,15.15\n2026-12-01T13:02:00Z,1000.0,14.85",
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T13:00:00Z",
+          "flow": 1000,
+          "frac": 14.85,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T13:01:00Z",
+          "flow": 1020,
+          "frac": 15,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T13:02:00Z",
+          "flow": 990,
+          "frac": 15.15,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T13:03:00Z",
+          "flow": 1010,
+          "frac": 14.85,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T13:04:00Z",
+          "flow": 1000,
+          "frac": 15,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T13:05:00Z",
+          "flow": 12000,
+          "frac": 15.15,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T13:06:00Z",
+          "flow": 1030,
+          "frac": 14.85,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T13:07:00Z",
+          "flow": null,
+          "frac": 15,
+          "why": "Missing or nonnumeric"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T13:08:00Z",
+          "flow": -1000,
+          "frac": 15.15,
+          "why": "Outside screening range"
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T13:02:00Z",
+          "flow": 1000,
+          "frac": 14.85,
+          "why": "Duplicate timestamp"
+        }
+      ],
+      "params": {
+        "purity": 90,
+        "recovery": 80,
+        "min": 10,
+        "price": 0.08,
+        "waste": 0.005,
+        "feedCost": 0,
+        "AC": 90,
+        "AP": 95,
+        "AE": 1,
+        "BC": 85,
+        "BP": 92,
+        "BE": 1.6
+      },
+      "result": {
+        "best": {
+          "id": "A",
+          "name": "Solvent capture",
+          "product": 142.1017105263158,
+          "component": 149.99625,
+          "recovered": 134.996625,
+          "residual": 862.8982894736841,
+          "targetResidual": 14.999625000000009,
+          "otherProduct": 7.105085526315804,
+          "energy": 134.996625,
+          "cost": 0.10636199516099014,
+          "capture": 0.9,
+          "purity": 0.95,
+          "feasible": true,
+          "why": "All modeled constraints met",
+          "possible": true,
+          "balance": 0,
+          "targetBalance": 0,
+          "q": 1005,
+          "x": 0.14925
+        },
+        "routes": [
+          {
+            "id": "A",
+            "name": "Solvent capture",
+            "product": 142.1017105263158,
+            "component": 149.99625,
+            "recovered": 134.996625,
+            "residual": 862.8982894736841,
+            "targetResidual": 14.999625000000009,
+            "otherProduct": 7.105085526315804,
+            "energy": 134.996625,
+            "cost": 0.10636199516099014,
+            "capture": 0.9,
+            "purity": 0.95,
+            "feasible": true,
+            "why": "All modeled constraints met",
+            "possible": true,
+            "balance": 0,
+            "targetBalance": 0,
+            "q": 1005,
+            "x": 0.14925
+          },
+          {
+            "id": "B",
+            "name": "Adsorption screen",
+            "product": 138.58349184782608,
+            "component": 149.99625,
+            "recovered": 127.4968125,
+            "residual": 866.416508152174,
+            "targetResidual": 22.4994375,
+            "otherProduct": 11.086679347826077,
+            "energy": 203.99490000000003,
+            "cost": 0.14901973002266236,
+            "capture": 0.85,
+            "purity": 0.92,
+            "feasible": true,
+            "why": "All modeled constraints met",
+            "possible": true,
+            "balance": 0,
+            "targetBalance": 0,
+            "q": 1005,
+            "x": 0.14925
+          }
+        ],
+        "profile": "carbon",
+        "q": 1005,
+        "x": 0.14925,
+        "reason": "Lowest modeled variable cost among eligible pathways."
+      }
+    },
+    {
+      "name": "oil",
+      "source": "synthetic",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T13:00:00Z,600.0,27.85\n2026-12-01T13:01:00Z,612.0,28.00\n2026-12-01T13:02:00Z,594.0,28.15\n2026-12-01T13:03:00Z,606.0,27.85\n2026-12-01T13:04:00Z,600.0,28.00\n2026-12-01T13:05:00Z,7200.0,28.15\n2026-12-01T13:06:00Z,618.0,27.85\n2026-12-01T13:07:00Z,,28.00\n2026-12-01T13:08:00Z,-600.0,28.15\n2026-12-01T13:02:00Z,600.0,27.85",
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T13:00:00Z",
+          "flow": 600,
+          "frac": 27.85,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T13:01:00Z",
+          "flow": 612,
+          "frac": 28,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T13:02:00Z",
+          "flow": 594,
+          "frac": 28.15,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T13:03:00Z",
+          "flow": 606,
+          "frac": 27.85,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T13:04:00Z",
+          "flow": 600,
+          "frac": 28,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T13:05:00Z",
+          "flow": 7200,
+          "frac": 28.15,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T13:06:00Z",
+          "flow": 618,
+          "frac": 27.85,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T13:07:00Z",
+          "flow": null,
+          "frac": 28,
+          "why": "Missing or nonnumeric"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T13:08:00Z",
+          "flow": -600,
+          "frac": 28.15,
+          "why": "Outside screening range"
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T13:02:00Z",
+          "flow": 600,
+          "frac": 27.85,
+          "why": "Duplicate timestamp"
+        }
+      ],
+      "params": {
+        "purity": 90,
+        "recovery": 80,
+        "min": 10,
+        "price": 0.08,
+        "waste": 0.005,
+        "feedCost": 0,
+        "AC": 85,
+        "AP": 88,
+        "AE": 0.03,
+        "BC": 95,
+        "BP": 96,
+        "BE": 0.12
+      },
+      "result": {
+        "best": {
+          "id": "B",
+          "name": "Centrifugal separation",
+          "product": 166.6337109375,
+          "component": 168.38775,
+          "recovered": 159.9683625,
+          "residual": 436.36628906249996,
+          "targetResidual": 8.4193875,
+          "otherProduct": 6.6653484375000005,
+          "energy": 19.1962035,
+          "cost": 0.02230957772228243,
+          "capture": 0.95,
+          "purity": 0.96,
+          "feasible": true,
+          "why": "All modeled constraints met",
+          "possible": true,
+          "balance": 0,
+          "targetBalance": 0,
+          "q": 603,
+          "x": 0.27925
+        },
+        "routes": [
+          {
+            "id": "A",
+            "name": "Gravity separation",
+            "product": 162.6472585227273,
+            "component": 168.38775,
+            "recovered": 143.1295875,
+            "residual": 440.35274147727273,
+            "targetResidual": 25.258162499999997,
+            "otherProduct": 19.517671022727285,
+            "energy": 4.293887625,
+            "cost": 0.01564904776449523,
+            "capture": 0.85,
+            "purity": 0.88,
+            "feasible": false,
+            "why": "Product content below limit",
+            "possible": true,
+            "balance": 0,
+            "targetBalance": 0,
+            "q": 603,
+            "x": 0.27925
+          },
+          {
+            "id": "B",
+            "name": "Centrifugal separation",
+            "product": 166.6337109375,
+            "component": 168.38775,
+            "recovered": 159.9683625,
+            "residual": 436.36628906249996,
+            "targetResidual": 8.4193875,
+            "otherProduct": 6.6653484375000005,
+            "energy": 19.1962035,
+            "cost": 0.02230957772228243,
+            "capture": 0.95,
+            "purity": 0.96,
+            "feasible": true,
+            "why": "All modeled constraints met",
+            "possible": true,
+            "balance": 0,
+            "targetBalance": 0,
+            "q": 603,
+            "x": 0.27925
+          }
+        ],
+        "profile": "oil",
+        "q": 603,
+        "x": 0.27925,
+        "reason": "Lowest modeled variable cost among eligible pathways."
+      }
+    },
+    {
+      "name": "solid",
+      "source": "synthetic",
+      "raw": "timestamp,channel_a,channel_b\n2026-12-01T13:00:00Z,800.0,29.85\n2026-12-01T13:01:00Z,816.0,30.00\n2026-12-01T13:02:00Z,792.0,30.15\n2026-12-01T13:03:00Z,808.0,29.85\n2026-12-01T13:04:00Z,800.0,30.00\n2026-12-01T13:05:00Z,9600.0,30.15\n2026-12-01T13:06:00Z,824.0,29.85\n2026-12-01T13:07:00Z,,30.00\n2026-12-01T13:08:00Z,-800.0,30.15\n2026-12-01T13:02:00Z,800.0,29.85",
+      "audit": [
+        {
+          "row": 2,
+          "ts": "2026-12-01T13:00:00Z",
+          "flow": 800,
+          "frac": 29.85,
+          "why": ""
+        },
+        {
+          "row": 3,
+          "ts": "2026-12-01T13:01:00Z",
+          "flow": 816,
+          "frac": 30,
+          "why": ""
+        },
+        {
+          "row": 4,
+          "ts": "2026-12-01T13:02:00Z",
+          "flow": 792,
+          "frac": 30.15,
+          "why": ""
+        },
+        {
+          "row": 5,
+          "ts": "2026-12-01T13:03:00Z",
+          "flow": 808,
+          "frac": 29.85,
+          "why": ""
+        },
+        {
+          "row": 6,
+          "ts": "2026-12-01T13:04:00Z",
+          "flow": 800,
+          "frac": 30,
+          "why": ""
+        },
+        {
+          "row": 7,
+          "ts": "2026-12-01T13:05:00Z",
+          "flow": 9600,
+          "frac": 30.15,
+          "why": "Signal deviation"
+        },
+        {
+          "row": 8,
+          "ts": "2026-12-01T13:06:00Z",
+          "flow": 824,
+          "frac": 29.85,
+          "why": ""
+        },
+        {
+          "row": 9,
+          "ts": "2026-12-01T13:07:00Z",
+          "flow": null,
+          "frac": 30,
+          "why": "Missing or nonnumeric"
+        },
+        {
+          "row": 10,
+          "ts": "2026-12-01T13:08:00Z",
+          "flow": -800,
+          "frac": 30.15,
+          "why": "Outside screening range"
+        },
+        {
+          "row": 11,
+          "ts": "2026-12-01T13:02:00Z",
+          "flow": 800,
+          "frac": 29.85,
+          "why": "Duplicate timestamp"
+        }
+      ],
+      "params": {
+        "purity": 60,
+        "recovery": 85,
+        "min": 10,
+        "price": 0.08,
+        "waste": 0.005,
+        "feedCost": 0,
+        "AC": 95,
+        "AP": 68,
+        "AE": 0.09,
+        "BC": 98,
+        "BP": 45,
+        "BE": 0.06
+      },
+      "result": {
+        "best": {
+          "id": "A",
+          "name": "Filtration",
+          "product": 336.12816176470585,
+          "component": 240.597,
+          "recovered": 228.56715,
+          "residual": 467.87183823529415,
+          "targetResidual": 12.02985000000001,
+          "otherProduct": 107.56101176470585,
+          "energy": 20.5710435,
+          "cost": 0.011855723871081214,
+          "capture": 0.95,
+          "purity": 0.68,
+          "feasible": true,
+          "why": "All modeled constraints met",
+          "possible": true,
+          "balance": 0,
+          "targetBalance": 0,
+          "q": 804,
+          "x": 0.29925
+        },
+        "routes": [
+          {
+            "id": "A",
+            "name": "Filtration",
+            "product": 336.12816176470585,
+            "component": 240.597,
+            "recovered": 228.56715,
+            "residual": 467.87183823529415,
+            "targetResidual": 12.02985000000001,
+            "otherProduct": 107.56101176470585,
+            "energy": 20.5710435,
+            "cost": 0.011855723871081214,
+            "capture": 0.95,
+            "purity": 0.68,
+            "feasible": true,
+            "why": "All modeled constraints met",
+            "possible": true,
+            "balance": 0,
+            "targetBalance": 0,
+            "q": 804,
+            "x": 0.29925
+          },
+          {
+            "id": "B",
+            "name": "Centrifugal dewatering",
+            "product": 523.9668,
+            "component": 240.597,
+            "recovered": 235.78506000000002,
+            "residual": 280.03319999999997,
+            "targetResidual": 4.811939999999993,
+            "otherProduct": 288.18174,
+            "energy": 14.147103600000001,
+            "cost": 0.004832241829062452,
+            "capture": 0.98,
+            "purity": 0.45,
+            "feasible": false,
+            "why": "Product content below limit",
+            "possible": true,
+            "balance": 0,
+            "targetBalance": 0,
+            "q": 804,
+            "x": 0.29925
+          }
+        ],
+        "profile": "solid",
+        "q": 804,
+        "x": 0.29925,
+        "reason": "Lowest modeled variable cost among eligible pathways."
+      }
+    }
+  ],
+  "econ": {
+    "annual": 51000,
+    "revenue": 51000,
+    "varCost": 28916.666666666664,
+    "fixed": 2250,
+    "opex": 31166.666666666664,
+    "margin": 19833.333333333336,
+    "npv": 58083.28107900539,
+    "annualized": 11177.211652280652,
+    "breakEven": 0.8302721239009277,
+    "payback": 3.7815126050420163
+  },
+  "notice": "Numerical screening only; no physical validation."
+}

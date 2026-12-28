@@ -1,0 +1,54 @@
+{
+  "verified_candidate_routes": 318,
+  "scalar_balance_checks": 1994,
+  "maximum_absolute_residuals": {
+    "stage_product_flow_m3h": 0.0,
+    "stage_residual_salt_gh": 2.2737367544323206e-13,
+    "water_volume_m3h": 0.0,
+    "water_salt_gh": 9.094947017729282e-13,
+    "water_power_kw": 8.881784197001252e-16,
+    "water_product_concentration_mgL": 8.881784197001252e-16,
+    "heat_energy_kw": 8.526512829121202e-14,
+    "heat_pump_input_kw": 0.0,
+    "material_product_kg_h": 1.1368683772161603e-13,
+    "material_total_kg_h": 0.0,
+    "material_target_kg_h": 0.0,
+    "material_residual_target_kg_h": 1.0036416142611415e-13,
+    "material_energy_proxy_kw": 8.526512829121202e-14,
+    "economics_npv_dollars": 5.238689482212067e-10
+  },
+  "operating_route_counts": {
+    "Heat flow \u00d7 temperature \u00d7 sink": {
+      "HOLD": 9,
+      "HP": 23,
+      "HX": 18
+    },
+    "Material fraction \u00d7 purity": {
+      "A": 18,
+      "HOLD": 21,
+      "B": 6
+    },
+    "Water signal \u00d7 rejection \u00d7 purity": {
+      "ED-RO": 1,
+      "ED": 5,
+      "RO": 42,
+      "RO-RO": 12
+    }
+  },
+  "economic_scenarios": 135,
+  "economic_positive_npv": 84,
+  "npv_min": -117506.0167237746,
+  "npv_max": 397270.8416993226,
+  "live_observation": {
+    "site": "USGS-01646500",
+    "timestamp_utc": "2026-12-28T05:50:00Z",
+    "specific_conductance_uS_cm": 190,
+    "temperature_C": 6.8,
+    "approval_status": "Provisional / Provisional",
+    "accepted": 1,
+    "quarantined": 0,
+    "predicted_output_m3_h": 8.5,
+    "predicted_product_proxy_mg_L": 12.35,
+    "source": "Observed in deployed app on 2026-12-28; single successful request, subsequent polling and outage recovery not tested against live endpoint."
+  }
+}

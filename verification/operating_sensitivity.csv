@@ -1,0 +1,156 @@
+group,profile,signal,reject,limit,selected,rate,cost,flow,temp,sink,frac,purity
+Water signal × rejection × purity,water,190,90,10,ED-RO,7.225,0.7615603844675124,,,,,
+Water signal × rejection × purity,water,190,90,100,ED,8.5,0.5653818823529412,,,,,
+Water signal × rejection × purity,water,190,94,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,190,94,100,ED,8.5,0.5653818823529412,,,,,
+Water signal × rejection × purity,water,190,97,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,190,97,100,ED,8.5,0.5653818823529412,,,,,
+Water signal × rejection × purity,water,190,98.8,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,190,98.8,100,ED,8.5,0.5653818823529412,,,,,
+Water signal × rejection × purity,water,190,99,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,190,99,100,ED,8.5,0.5653818823529412,,,,,
+Water signal × rejection × purity,water,300,90,10,RO-RO,7.225,0.7634563629373319,,,,,
+Water signal × rejection × purity,water,300,90,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,300,94,10,RO-RO,7.225,0.7634563629373319,,,,,
+Water signal × rejection × purity,water,300,94,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,300,97,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,300,97,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,300,98.8,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,300,98.8,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,300,99,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,300,99,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,427.5,90,10,RO-RO,7.225,0.7634563629373319,,,,,
+Water signal × rejection × purity,water,427.5,90,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,427.5,94,10,RO-RO,7.225,0.7634563629373319,,,,,
+Water signal × rejection × purity,water,427.5,94,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,427.5,97,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,427.5,97,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,427.5,98.8,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,427.5,98.8,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,427.5,99,10,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,427.5,99,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,500,90,10,RO-RO,7.225,0.7634563629373319,,,,,
+Water signal × rejection × purity,water,500,90,100,RO,8.5,0.5669934640522876,,,,,
+Water signal × rejection × purity,water,500,94,10,RO-RO,7.14,0.7748988484282602,,,,,
+Water signal × rejection × purity,water,500,94,100,RO,8.4,0.5767195767195767,,,,,
+Water signal × rejection × purity,water,500,97,10,RO,8.4,0.5767195767195767,,,,,
+Water signal × rejection × purity,water,500,97,100,RO,8.4,0.5767195767195767,,,,,
+Water signal × rejection × purity,water,500,98.8,10,RO,8.299999999999999,0.5866800535475236,,,,,
+Water signal × rejection × purity,water,500,98.8,100,RO,8.299999999999999,0.5866800535475236,,,,,
+Water signal × rejection × purity,water,500,99,10,RO,8.299999999999999,0.5866800535475236,,,,,
+Water signal × rejection × purity,water,500,99,100,RO,8.299999999999999,0.5866800535475236,,,,,
+Water signal × rejection × purity,water,650,90,10,RO-RO,6.8,0.8235294117647058,,,,,
+Water signal × rejection × purity,water,650,90,100,RO,8,0.6180555555555556,,,,,
+Water signal × rejection × purity,water,650,94,10,RO-RO,6.715,0.8364565235376852,,,,,
+Water signal × rejection × purity,water,650,94,100,RO,7.9,0.6290436005625879,,,,,
+Water signal × rejection × purity,water,650,97,10,RO-RO,6.715,0.8364565235376852,,,,,
+Water signal × rejection × purity,water,650,97,100,RO,7.9,0.6290436005625879,,,,,
+Water signal × rejection × purity,water,650,98.8,10,RO,7.9,0.6290436005625879,,,,,
+Water signal × rejection × purity,water,650,98.8,100,RO,7.9,0.6290436005625879,,,,,
+Water signal × rejection × purity,water,650,99,10,RO,7.9,0.6290436005625879,,,,,
+Water signal × rejection × purity,water,650,99,100,RO,7.9,0.6290436005625879,,,,,
+Water signal × rejection × purity,water,900,90,10,RO-RO,6.119999999999999,0.9370007262164125,,,,,
+Water signal × rejection × purity,water,900,90,100,RO,7.199999999999999,0.7145061728395063,,,,,
+Water signal × rejection × purity,water,900,94,10,RO-RO,6.119999999999999,0.9370007262164125,,,,,
+Water signal × rejection × purity,water,900,94,100,RO,7.199999999999999,0.7145061728395063,,,,,
+Water signal × rejection × purity,water,900,97,10,RO-RO,6.034999999999999,0.9529826014913009,,,,,
+Water signal × rejection × purity,water,900,97,100,RO,7.1,0.7280907668231612,,,,,
+Water signal × rejection × purity,water,900,98.8,10,RO,7,0.7420634920634921,,,,,
+Water signal × rejection × purity,water,900,98.8,100,RO,7,0.7420634920634921,,,,,
+Water signal × rejection × purity,water,900,99,10,RO,7,0.7420634920634921,,,,,
+Water signal × rejection × purity,water,900,99,100,RO,7,0.7420634920634921,,,,,
+Heat flow × temperature × sink,heat,,,,HOLD,,,2,45,55,,
+Heat flow × temperature × sink,heat,,,,HOLD,,,2,45,75,,
+Heat flow × temperature × sink,heat,,,,HOLD,,,2,55,55,,
+Heat flow × temperature × sink,heat,,,,HOLD,,,2,55,75,,
+Heat flow × temperature × sink,heat,,,,HOLD,,,2,65,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,2,65,75,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.0240132072639952,2,75,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,2,75,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,2,85,55,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,2,85,75,,
+Heat flow × temperature × sink,heat,,,,HOLD,,,3.5,45,55,,
+Heat flow × temperature × sink,heat,,,,HOLD,,,3.5,45,75,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.0240132072639952,3.5,55,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,3.5,55,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,3.5,65,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,3.5,65,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,3.5,75,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,3.5,75,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,3.5,85,55,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,3.5,85,75,,
+Heat flow × temperature × sink,heat,,,,HOLD,,,5.1,45,55,,
+Heat flow × temperature × sink,heat,,,,HOLD,,,5.1,45,75,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.0240132072639952,5.1,55,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,5.1,55,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,5.1,65,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,5.1,65,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,5.1,75,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,5.1,75,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,5.1,85,55,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,5.1,85,75,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.0240132072639952,7,45,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,7,45,75,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.0240132072639952,7,55,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,7,55,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,7,65,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,7,65,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,7,75,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,7,75,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,7,85,55,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,7,85,75,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.0240132072639952,10,45,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,10,45,75,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.0240132072639952,10,55,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,10,55,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,10,65,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,10,65,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,10,75,55,,
+Heat flow × temperature × sink,heat,,,,HP,100,0.03775543914295153,10,75,75,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,10,85,55,,
+Heat flow × temperature × sink,heat,,,,HX,100,0,10,85,75,,
+Material fraction × purity,carbon,,,,A,47.36842105263158,0.17655555555555555,,,,5,60
+Material fraction × purity,carbon,,,,A,47.36842105263158,0.17655555555555555,,,,5,90
+Material fraction × purity,carbon,,,,HOLD,,,,,,5,98
+Material fraction × purity,carbon,,,,A,142.10526315789474,0.1061851851851852,,,,15,60
+Material fraction × purity,carbon,,,,A,142.10526315789474,0.1061851851851852,,,,15,90
+Material fraction × purity,carbon,,,,HOLD,,,,,,15,98
+Material fraction × purity,carbon,,,,A,284.2105263157895,0.0885925925925926,,,,30,60
+Material fraction × purity,carbon,,,,A,284.2105263157895,0.0885925925925926,,,,30,90
+Material fraction × purity,carbon,,,,HOLD,,,,,,30,98
+Material fraction × purity,carbon,,,,A,568.421052631579,0.0797962962962963,,,,60,60
+Material fraction × purity,carbon,,,,A,568.421052631579,0.0797962962962963,,,,60,90
+Material fraction × purity,carbon,,,,HOLD,,,,,,60,98
+Material fraction × purity,carbon,,,,A,900,0.07655555555555556,,,,95,60
+Material fraction × purity,carbon,,,,A,900,0.07655555555555556,,,,95,90
+Material fraction × purity,carbon,,,,HOLD,,,,,,95,98
+Material fraction × purity,oil,,,,A,48.29545454545455,0.1006414117647059,,,,5,60
+Material fraction × purity,oil,,,,B,49.47916666666667,0.10526863157894738,,,,5,90
+Material fraction × purity,oil,,,,HOLD,,,,,,5,98
+Material fraction × purity,oil,,,,A,144.88636363636363,0.03162180392156863,,,,15,60
+Material fraction × purity,oil,,,,B,148.4375,0.03790021052631579,,,,15,90
+Material fraction × purity,oil,,,,HOLD,,,,,,15,98
+Material fraction × purity,oil,,,,A,289.77272727272725,0.014366901960784315,,,,30,60
+Material fraction × purity,oil,,,,B,296.875,0.021058105263157895,,,,30,90
+Material fraction × purity,oil,,,,HOLD,,,,,,30,98
+Material fraction × purity,oil,,,,A,579.5454545454545,0.005739450980392158,,,,60,60
+Material fraction × purity,oil,,,,B,593.75,0.012637052631578946,,,,60,90
+Material fraction × purity,oil,,,,HOLD,,,,,,60,98
+Material fraction × purity,oil,,,,B,940.1041666666667,0.009534559556786702,,,,95,60
+Material fraction × purity,oil,,,,B,940.1041666666667,0.009534559556786702,,,,95,90
+Material fraction × purity,oil,,,,HOLD,,,,,,95,98
+Material fraction × purity,solid,,,,A,69.85294117647058,0.07147494736842105,,,,5,60
+Material fraction × purity,solid,,,,HOLD,,,,,,5,90
+Material fraction × purity,solid,,,,HOLD,,,,,,5,98
+Material fraction × purity,solid,,,,A,209.55882352941174,0.02375564912280702,,,,15,60
+Material fraction × purity,solid,,,,HOLD,,,,,,15,90
+Material fraction × purity,solid,,,,HOLD,,,,,,15,98
+Material fraction × purity,solid,,,,A,419.1176470588235,0.011825824561403513,,,,30,60
+Material fraction × purity,solid,,,,HOLD,,,,,,30,90
+Material fraction × purity,solid,,,,HOLD,,,,,,30,98
+Material fraction × purity,solid,,,,A,838.235294117647,0.005860912280701756,,,,60,60
+Material fraction × purity,solid,,,,HOLD,,,,,,60,90
+Material fraction × purity,solid,,,,HOLD,,,,,,60,98
+Material fraction × purity,solid,,,,HOLD,,,,,,95,60
+Material fraction × purity,solid,,,,HOLD,,,,,,95,90
+Material fraction × purity,solid,,,,HOLD,,,,,,95,98

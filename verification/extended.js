@@ -1,0 +1,57 @@
+const G=require('./core_engine'),M=require('./material_engine'),fs=require('fs'),assert=require('assert/strict');
+const base=JSON.parse(fs.readFileSync('benchmark_results.json')),w=base.results[0],h=base.results[6],c=w.params;
+const tests=[],sweeps=[];
+const test=(name,fn)=>{try{fn();tests.push({name,status:'PASS'})}catch(e){tests.push({name,status:'FAIL',detail:e.message})}};
+const map=w.mapping, stamp='2026-12-28T05:50:00.000Z';
+const row=(v,t=20,ts=stamp)=>({x:v,t,ts,why:''});
+const close=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<=tol, a+' != '+b);
+const raw=(x,y,t=stamp)=>'t,a,b\n'+t+','+x+','+y;
+const audit=(s,m=map)=>G.validate(G.parse(s),m);
+const bad=(name,s,reason)=>test(name,()=>assert.match(audit(s)[0].why,reason));
+bad('Missing conductance',raw('',20),/Missing/);
+bad('Missing temperature',raw(400,''),/Missing/);
+bad('String sensor error',raw('bad',20),/Missing/);
+bad('Infinity',raw('Infinity',20),/Missing/);
+bad('Negative conductivity',raw(-4,20),/Outside/);
+bad('Zero conductivity',raw(0,20),/Outside/);
+bad('Excessive conductivity',raw(100001,20),/Outside/);
+bad('Temperature outside screen',raw(400,51),/Outside/);
+bad('Invalid timestamp',raw(400,20,'bad'),/Invalid/);
+bad('Ragged row',raw(400,'20,extra'),/Column count/);
+test('Header-only rejects',()=>assert.throws(()=>G.parse('a,b,c')));
+test('Duplicate headers reject',()=>assert.throws(()=>G.parse('a,a,c\n1,2,3')));
+test('Empty header rejects',()=>assert.throws(()=>G.parse('a,,c\n1,2,3')));
+test('Unclosed quotes reject',()=>assert.throws(()=>G.parse('a,b,c\n1,"2,3')));
+test('2 MB file rejects',()=>assert.throws(()=>G.parse('a'.repeat(2000001))));
+test('10,001 rows reject',()=>assert.throws(()=>G.parse('a,b,c\n'+'1,2,3\n'.repeat(10001))));
+test('Duplicate timestamp quarantines',()=>assert.match(audit(raw(400,20)+'\n'+stamp+',410,20')[1].why,/Duplicate/));
+test('Alternate column order and unknown names',()=>{let a=audit('q,meta,t\n20,0.4,'+stamp,{...map,time:2,x:1,t:0,xu:'ms'});close(a[0].x,400);close(a[0].t,20)});
+test('Fahrenheit conversion',()=>close(audit(raw(400,68),{...map,tu:'F'})[0].t,20));
+test('Flow L/min conversion',()=>close(audit(raw(100,68),{...map,profile:'heat',xu:'lmin',tu:'F'})[0].x,6));
+test('Quoted CSV CRLF',()=>assert.equal(audit('t,a,b\r\n"'+stamp+'","400","20"')[0].why,''));
+test('Unconfirmed units reject',()=>assert.throws(()=>audit(raw(400,20),{...map,xu:''})));
+test('Repeated mapping rejects',()=>assert.throws(()=>audit(raw(400,20),{...map,t:1})));
+test('All corrupt data holds',()=>assert.equal(G.compile(audit(raw('bad',20)),c,'water').best,null));
+test('Valid small dataset accepted; not robust outlier validation',()=>assert.equal(audit(raw(400,20))[0].why,''));
+test('Unrealistic input assumption rejects',()=>assert.throws(()=>G.compile([row(400)],{...c,reject:101},'water')));
+test('Zero duty invalid',()=>assert.throws(()=>G.compile([row(5,65)],{...c,demand:0},'heat')));
+const m=base.results.find(r=>r.name==='carbon'),mp={profile:'carbon',time:0,flow:1,frac:2,fu:'kgh',cu:'pct'};
+test('Material unit conversion',()=>{const a=M.validate(G.parse(raw(1,.15)),{...mp,fu:'th',cu:'fraction'});close(a[0].flow,1000);close(a[0].frac,15)});
+test('Material absent fraction quarantined',()=>assert.ok(M.validate(G.parse(raw(1000,'')),mp)[0].why));
+test('Material invalid fraction quarantined',()=>assert.ok(M.validate(G.parse(raw(1000,101)),mp)[0].why));
+test('Material unsupported chemistry rejects',()=>assert.throws(()=>M.validate(G.parse(raw(1000,15)),{...mp,profile:'unknown'})));
+test('Material no admissible observations holds',()=>assert.equal(M.compile(M.validate(G.parse(raw(1000,'')),mp),m.params,'carbon').best,null));
+test('Impossible composition conservation rejects',()=>assert.equal(M.compile([{flow:1000,frac:99,why:''}],{...m.params,AP:10,BP:10,purity:1,recovery:1},'carbon').best,null));
+test('Negative economics inputs reject',()=>assert.throws(()=>M.economics(8.5,.57,{capital:75000,value:-1,hours:6000,maintenance:3,life:10,discount:8})));
+test('Zero discount uses undiscounted cash flow',()=>{let e=M.economics(8.5,.57,{capital:75000,value:1,hours:6000,maintenance:3,life:10,discount:0});close(e.npv,e.margin*10-75000)});
+test('Live captured observation replay',()=>{let r=G.compile(audit(raw(190,6.8)),c,'water');assert.equal(r.best.id,'ED');close(r.best.qp,8.5);close(r.best.cp,12.35)});
+function sweep(group,inputs,profile,a,params){let r=profile==='water'||profile==='heat'?G.compile(a,params,profile):M.compile(a,params,profile);sweeps.push({group,inputs,profile,params,result:r})}
+for(let signal of [190,300,427.5,500,650,900])for(let reject of [90,94,97,98.8,99])for(let limit of [10,100])sweep('Water signal × rejection × purity',{signal,reject,limit},'water',[row(signal)],{...c,reject,limit});
+for(let flow of [2,3.5,5.1,7,10])for(let temp of [45,55,65,75,85])for(let sink of [55,75])sweep('Heat flow × temperature × sink',{flow,temp,sink},'heat',[row(flow,temp)],{...c,sink});
+for(let p of ['carbon','oil','solid']){let d=base.results.find(r=>r.name===p);for(let frac of [5,15,30,60,95])for(let purity of [60,90,98])sweep('Material fraction × purity',{frac,purity},p,[{flow:1000,frac,why:''}],{...d.params,purity});}
+const ep={capital:75000,value:1,hours:6000,maintenance:3,life:10,discount:8},econ=[];
+for(let capital of [50000,75000,100000])for(let value of [.6,.8,1,1.2,1.4])for(let hours of [3000,6000,8000])for(let discount of [4,8,12]){
+let p={...ep,capital,value,hours,discount};econ.push({params:p,result:M.economics(w.result.best.qp,w.result.best.cost,p)})}
+fs.writeFileSync('extended_results.json',JSON.stringify({tests,sweeps,econ},null,2));
+console.log(tests.filter(t=>t.status==='PASS').length+'/'+tests.length+' tests passed; '+sweeps.length+' operating scenarios; '+econ.length+' economic scenarios');
+console.log(tests.filter(t=>t.status!=='PASS'));
